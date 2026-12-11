@@ -1,8 +1,9 @@
-"""Prepare queued intakes. Network model calls and multi-agent execution are outside this worker."""
+"""Claim durable investigation jobs and advance their checkpointed graphs."""
 
 import asyncio
 import json
 import logging
+import socket
 
 from redis.asyncio import Redis
 from sqlalchemy import text
@@ -10,66 +11,71 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from apps.api.axi.config import Settings
 from apps.api.axi.store import scope, sessions_for
-from packages.providers.contracts import Request
-from packages.providers.demo import DemoProvider
 
 
 async def prepare_batch(factory: async_sessionmaker[AsyncSession]) -> int:
+    from packages.agents.runtime import work_one
+
     async with factory() as db:
         tenants = (await db.execute(text("SELECT id FROM tenants ORDER BY id"))).scalars().all()
-    prepared = 0
+    from packages.telemetry.metrics import QUEUE
+
+    candidates = 0
+    count = 0
+    dsn = factory.kw["bind"].url.render_as_string(hide_password=False)
     for tenant in tenants:
         async with factory() as db, db.begin():
             await scope(db, tenant)
-            row = (
-                await db.execute(
-                    text("""SELECT j.id, j.run_id, r.objective FROM jobs j
-                JOIN workflow_runs r ON (r.tenant_id,r.id)=(j.tenant_id,j.run_id)
-                WHERE j.tenant_id=:t AND j.status='queued'
-                ORDER BY j.created_at,j.id LIMIT 1 FOR UPDATE OF j SKIP LOCKED"""),
-                    {"t": tenant},
+            rows = (
+                (
+                    await db.execute(
+                        text("""
+                SELECT j.run_id FROM jobs j JOIN workflow_runs r ON r.id=j.run_id
+                WHERE j.tenant_id=:t AND (j.status IN ('queued','prepared') OR
+                (j.status='waiting' AND now()>r.created_at+make_interval(secs=>coalesce((r.options->'limits'->>'seconds')::int,240))))
+                ORDER BY j.created_at,j.id LIMIT 8"""),
+                        {"t": tenant},
+                    )
                 )
-            ).one_or_none()
-            if row is None:
-                continue
-            result = await DemoProvider().plan(Request(objective=row.objective))
-            await db.execute(
-                text("""INSERT INTO workflow_events(tenant_id,run_id,seq,kind,details)
-                VALUES(:t,:r,2,'intake.prepared',CAST(:details AS jsonb))"""),
-                {
-                    "t": tenant,
-                    "r": row.run_id,
-                    "details": json.dumps(
-                        {
-                            "model": "demo-v1",
-                            "checks": result.plan.checks if result.plan else [],
-                            "input_tokens": result.usage.input_tokens if result.usage else None,
-                            "output_tokens": result.usage.output_tokens if result.usage else None,
-                            "estimated_usd": str(result.estimated_usd)
-                            if result.estimated_usd is not None
-                            else None,
-                        }
-                    ),
-                },
+                .scalars()
+                .all()
             )
-            await db.execute(text("UPDATE jobs SET status='prepared' WHERE id=:j"), {"j": row.id})
-            prepared += 1
-    return prepared
+        candidates += len(rows)
+        for run in rows:
+            count += int(await work_one(factory, dsn, tenant, run))
+    QUEUE.set(candidates)
+    return count
 
 
 async def main() -> None:
+    from prometheus_client import start_http_server
+
+    from packages.telemetry.metrics import configure
+
+    configure("axi-worker")
+    start_http_server(9101)
     settings = Settings()
     factory = sessions_for(settings)
     cache = Redis.from_url(settings.cache(), socket_timeout=2, socket_connect_timeout=2)
-    try:
+
+    async def heartbeat() -> None:
+        while True:
+            await cache.set("axi:worker:heartbeat:" + socket.gethostname(), "ready", ex=60)
+            await asyncio.sleep(15)
+
+    async def poll() -> None:
         while True:
             count = await prepare_batch(factory)
-            await cache.set("axi:worker:heartbeat", "ready", ex=60)
             if count:
                 logging.getLogger("axi.worker").info(
-                    json.dumps({"event": "batch.prepared", "count": count})
+                    json.dumps({"event": "batch.processed", "count": count})
                 )
             await asyncio.sleep(settings.worker_poll_seconds)
+
+    try:
+        async with asyncio.TaskGroup() as group:
+            group.create_task(heartbeat())
+            group.create_task(poll())
     finally:
         await cache.aclose()
         await factory.kw["bind"].dispose()

@@ -1,0 +1,53 @@
+{{- range $service := list "api" "web" "worker" }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: {{ $.Release.Name }}-{{ $service }}}
+spec:
+  replicas: {{ if eq $service "worker" }}{{ $.Values.workerReplicas }}{{ else }}1{{ end }}
+  selector:
+    matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name }}, app.kubernetes.io/component: {{ $service }}}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/instance: {{ $.Release.Name }}, app.kubernetes.io/component: {{ $service }}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: {{ $service }}
+          image: {{ if eq $service "web" }}{{ $.Values.webImage | quote }}{{ else }}{{ $.Values.backendImage | quote }}{{ end }}
+          imagePullPolicy: {{ $.Values.pullPolicy }}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: {{ if eq $service "web" }}1000{{ else }}10001{{ end }}
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          ports:
+            - name: http
+              containerPort: {{ if eq $service "api" }}8000{{ else if eq $service "web" }}3000{{ else }}9101{{ end }}
+          resources: {{- toYaml $.Values.resources | nindent 12 }}
+          {{- if eq $service "worker" }}
+          command: ["python","-m","apps.worker.main"]
+          {{- end }}
+          {{- if ne $service "web" }}
+          envFrom:
+            - secretRef: {name: {{ $.Values.runtimeSecret }}}
+            {{- if and (eq $service "worker") $.Values.modelSecret }}
+            - secretRef: {name: {{ $.Values.modelSecret }}}
+            {{- end }}
+          {{- end }}
+          env:
+            - {name: AXI_API_ORIGIN, value: "http://{{ $.Release.Name }}-api:8000"}
+            - {name: AXI_FIXTURE_ORIGIN, value: "http://{{ $.Release.Name }}-api:8000"}
+            - {name: AXI_COOKIE_SECURE, value: {{ $.Values.secureCookies | quote }}}
+            - {name: AXI_ENABLED_PROVIDERS, value: {{ $.Values.enabledProviders | quote }}}
+            - {name: AXI_OLLAMA_ORIGIN, value: {{ $.Values.ollamaOrigin | quote }}}
+            - {name: AXI_OLLAMA_MODEL, value: {{ $.Values.ollamaModel | quote }}}
+            - {name: AXI_NIM_ORIGIN, value: {{ $.Values.nimOrigin | quote }}}
+            - {name: AXI_NIM_MODEL, value: {{ $.Values.nimModel | quote }}}
+            - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: {{ $.Values.otelEndpoint | quote }}}
+          readinessProbe:
+            httpGet: {port: http, path: {{ if eq $service "api" }}/health/ready{{ else if eq $service "worker" }}/metrics{{ else }}/{{ end }}}
+            timeoutSeconds: 4
+            periodSeconds: 5
+{{- end }}

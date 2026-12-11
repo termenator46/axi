@@ -126,10 +126,10 @@ def test_persistence_worker_restart(signed, lab, pay):
     with lab.client("restart") as fresh:
         lab.login(fresh)
         path = lab.path + "/" + rid
-        assert fresh.get(path).json()["status"] == "CREATED"
+        assert fresh.get(path).json()["status"] == "COMPLETED"
         events = fresh.get(path + "/events").json()
-        assert [e["kind"] for e in events] == ["run.created", "intake.prepared"]
-        assert events[1]["details"]["checks"]
+        assert events[0]["kind"] == "run.created" and events[-1]["kind"] == "run.completed"
+        assert sum(e["kind"] == "stage.completed" for e in events) == 6
 
 
 def test_database_rls(signed, lab, pay):

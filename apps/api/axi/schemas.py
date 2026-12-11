@@ -4,6 +4,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
 
+from packages.agents.policy import Options, ProviderName
+
 
 class Input(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -20,7 +22,8 @@ class LoginResult(BaseModel):
 
 class NewRun(Input):
     objective: str = Field(min_length=1, max_length=4000)
-    provider: Literal["demo"] = "demo"
+    provider: ProviderName = "demo"
+    options: Options = Field(default_factory=Options)
 
     @field_validator("objective")
     @classmethod
@@ -36,7 +39,17 @@ class Run(BaseModel):
     owner_id: UUID
     objective: str
     provider: str
-    status: Literal["CREATED"]
+    status: Literal[
+        "CREATED",
+        "PLANNING",
+        "RUNNING",
+        "VALIDATING",
+        "RETRYING",
+        "AWAITING_APPROVAL",
+        "COMPLETED",
+        "FAILED",
+        "CANCELLED",
+    ]
     created_at: datetime
 
 

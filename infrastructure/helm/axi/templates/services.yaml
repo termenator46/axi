@@ -1,0 +1,13 @@
+{{- range $service := list "api" "web" "worker" }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $.Release.Name }}-{{ $service }}
+spec:
+  selector: {app.kubernetes.io/instance: {{ $.Release.Name }}, app.kubernetes.io/component: {{ $service }}}
+  ports:
+    - name: http
+      port: {{ if eq $service "api" }}8000{{ else if eq $service "web" }}3000{{ else }}9101{{ end }}
+      targetPort: http
+{{- end }}

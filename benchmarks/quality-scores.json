@@ -1,0 +1,16 @@
+{
+  "dataset": "axi-evidence-v1",
+  "cases": 30,
+  "frameworks": {
+    "ragas": "0.4.4",
+    "deepeval": "4.3.7"
+  },
+  "single": {
+    "ragas_context_id_recall": 0.9666666666666667,
+    "deepeval_exact_tool_match": 1.0
+  },
+  "graph": {
+    "ragas_context_id_recall": 0.9666666666666667,
+    "deepeval_exact_tool_match": 1.0
+  }
+}

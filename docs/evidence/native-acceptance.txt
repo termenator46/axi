@@ -1,0 +1,31 @@
+CREATE ROLE
+CREATE EXTENSION
+                                                  version                                                  | extversion
+-----------------------------------------------------------------------------------------------------------+------------
+ PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit | 0.8.2
+(1 row)
+
+Redis server v=8.2.3 sha=00000000:1 malloc=libc bits=64 build=32273a6901f06ea9
+.....................................................                    [100%]
+53 passed in 12.97s
+HTTP smoke passed: readiness, login, create, replay, worker event, logout.
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:46791
+- Network:       http://127.0.0.1:46791
+✓ Ready in 0ms
+✓ Running next.config took 3ms
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+Running 3 tests using 1 worker
+
+(node:836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/workspace.spec.ts:16:1 › operator follows a real investigation to its evidence (1.6s)
+  ✓  2 e2e/workspace.spec.ts:53:1 › independent reviewer approves a pending report (597ms)
+  ✓  3 e2e/workspace.spec.ts:67:1 › an authenticated event stream resumes after its last event (352ms)
+
+  3 passed (3.0s)
+Prometheus exposition verified on running API and worker.
+Parked at durable approval interrupt.
+Restart verification passed: identical run UUIDs, sequence numbers and event types.
+Verified checkpoint recovery after three process restarts and exactly one approved inbox delivery.

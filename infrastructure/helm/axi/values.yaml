@@ -1,0 +1,17 @@
+backendImage: axi-api:1.0.0
+webImage: axi-web:1.0.0
+pullPolicy: IfNotPresent
+runtimeSecret: axi-runtime
+migrationSecret: axi-migration
+modelSecret: ""
+enabledProviders: demo
+ollamaOrigin: http://ollama:11434
+ollamaModel: qwen2.5:0.5b
+nimOrigin: https://integrate.api.nvidia.com
+nimModel: meta/llama-3.3-70b-instruct
+otelEndpoint: ""
+secureCookies: false
+workerReplicas: 1
+resources:
+  requests: {cpu: 100m, memory: 192Mi}
+  limits: {cpu: "2", memory: 1Gi}

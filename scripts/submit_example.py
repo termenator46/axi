@@ -32,14 +32,14 @@ def main() -> None:
             replay = client.post(path, headers=headers, json=body)
             replay.raise_for_status()
             print("Replayed:", replay.json()["id"], replay.status_code)
-            for _ in range(30):
+            for _ in range(180):
                 history = client.get(f"{path}/{run_id}/events")
                 history.raise_for_status()
-                if any(event["kind"] == "intake.prepared" for event in history.json()):
+                if any(event["kind"] == "run.completed" for event in history.json()):
                     print(json.dumps(history.json(), indent=2))
                     return
                 time.sleep(0.5)
-            raise SystemExit("Intake is still queued. Inspect docker compose logs worker.")
+            raise SystemExit("Investigation has not completed. Inspect docker compose logs worker.")
         finally:
             client.post("/v1/auth/logout", headers=headers).raise_for_status()
 

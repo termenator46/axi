@@ -1,0 +1,17 @@
+CREATE ROLE
+CREATE EXTENSION
+                                                  version                                                  | extversion
+-----------------------------------------------------------------------------------------------------------+------------
+ PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit | 0.8.2
+(1 row)
+
+Redis server v=8.2.3 sha=00000000:1 malloc=libc bits=64 build=32273a6901f06ea9
+....................................................                     [100%]
+52 passed in 11.68s
+HTTP smoke passed: readiness, login, create, replay, worker event, logout.
+Paired benchmark: 30 cases
+Prometheus exposition verified on running API and worker.
+Parked at durable approval interrupt.
+Restart verification passed: identical run UUIDs, sequence numbers and event types.
+Verified checkpoint recovery after three process restarts and exactly one approved inbox delivery.
+Grafana dashboard: AXI · Runtime · 8 panels. Prometheus returned measured workflow completions. OTLP spans received.

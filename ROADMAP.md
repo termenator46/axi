@@ -1,16 +1,12 @@
-# Delivery roadmap
+# Release gates
 
-| Phase | Scope |
-|---|---|
-| 0 | Approved design, cost assumptions and threat model. |
-| 1 | Current source: HTTP intake, storage, permissions, worker baseline and provider contracts. Compose runtime acceptance remains open. |
-| 2 | Supervisor, planner, research, execution and validation nodes in LangGraph. Persistent checkpoints, leases, deadlines, cancellation and bounded recovery. |
-| 3 | MCP registry, schema and policy enforcement, immutable approval records. |
-| 4 | Source ingestion, pgvector retrieval, citations and tenant-aware indexing. |
-| 5 | Live Next.js dashboard, SSE replay, agent and knowledge views. |
-| 6 | Versioned evaluations, single-agent baseline, DeepEval and Ragas. |
-| 7 | OpenTelemetry, Prometheus, Grafana and deployment hardening. |
-| 8–9 | Expanded CI, E2E, benchmark artifacts and release packaging. |
-| 10 | Optional Helm, Kubernetes and supported NVIDIA extensions. |
+| Scope | Current delivery | Remaining acceptance |
+|---|---|---|
+| 1 · Foundation | Working API, Redis, PostgreSQL, migrations and reproducible Compose smoke | Build and run on Docker Engine |
+| 2–4 · Execution and knowledge | Checkpointed graph, approved delivery, local and HTTP MCP, versioned vector retrieval | Extend the synthetic corpus and measure concurrent load |
+| 5–6 · Workspace and evaluation | Authenticated dashboard, browser tests and 30 paired examples | Independent human relevance labels and out-of-domain evaluation |
+| 7–9 · Operations and release | Traces, metrics, Grafana provisioning, CI workflow, screenshots, guides and source archive | First hosted CI run, OCI SBOMs and operator release decision |
+| 10 · NVIDIA and Kubernetes | NIM adapter, provider probe, Helm chart and migration hook | Licensed NIM endpoint, real cluster rollout and recovery |
+| 11 · Apple Silicon | Native Ollama path, accelerator check and Docker Desktop configuration | Physical ARM Mac run and verification of runner-reported device usage |
 
-OpenAI live validation requires authorization for a billable call. Anthropic and NVIDIA NIM need adapters and provider-specific verification. NVIDIA Agent Toolkit is excluded following the project's end-of-life notice. The independent NIM integration path stays in scope. Each phase requires its documented acceptance decision.
+Production use also requires managed identity, protected ingress, rotation, restore drills, retention and workload-specific SLOs. See SECURITY.md.

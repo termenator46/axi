@@ -2,7 +2,13 @@ name: axi
 x-runtime: &runtime
   build: {context: ., dockerfile: infrastructure/docker/Dockerfile}
   image: axi-foundation:local
-  environment:
+  environment: &runtime-env
+    AXI_ENABLED_PROVIDERS: ${AXI_ENABLED_PROVIDERS:-demo}
+    AXI_OLLAMA_MODEL: ${AXI_OLLAMA_MODEL:-qwen2.5:0.5b}
+    AXI_OPENAI_MODEL: ${AXI_OPENAI_MODEL:-gpt-5.4-mini}
+    AXI_NIM_MODEL: ${AXI_NIM_MODEL:-meta/llama-3.3-70b-instruct}
+    AXI_ANTHROPIC_MODEL: ${AXI_ANTHROPIC_MODEL:-claude-sonnet-4-5}
+    OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
     AXI_ENVIRONMENT: ${AXI_ENVIRONMENT:-local}
     AXI_COOKIE_SECURE: ${AXI_COOKIE_SECURE:-false}
     AXI_SESSION_SECONDS: ${AXI_SESSION_SECONDS:-3600}
@@ -67,11 +73,40 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
+  web:
+    build: {context: ., dockerfile: infrastructure/docker/Dockerfile.web}
+    image: axi-workspace:local
+    environment: {AXI_API_ORIGIN: "http://api:8000"}
+    ports: ["127.0.0.1:${AXI_WEB_PORT:-3000}:3000"]
+    depends_on: {api: {condition: service_healthy}}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 8s
+      timeout: 5s
+      retries: 20
   worker:
     <<: *runtime
+    environment:
+      <<: *runtime-env
+      AXI_FIXTURE_ORIGIN: http://api:8000
+      AXI_OLLAMA_ORIGIN: ${AXI_OLLAMA_ORIGIN:-http://host.docker.internal:11434}
+      AXI_NIM_ORIGIN: ${AXI_NIM_ORIGIN:-https://integrate.api.nvidia.com}
+      AXI_OPENAI_KEY: ${AXI_OPENAI_KEY:-}
+      AXI_RECORDS_MCP_URL: ${AXI_RECORDS_MCP_URL:-}
+      AXI_RECORDS_SCHEMA_SHA256: ${AXI_RECORDS_SCHEMA_SHA256:-}
+      AXI_RECORDS_MCP_TOKEN: ${AXI_RECORDS_MCP_TOKEN:-}
+      AXI_OPENAI_INPUT_PER_MILLION: ${AXI_OPENAI_INPUT_PER_MILLION:-}
+      AXI_OPENAI_OUTPUT_PER_MILLION: ${AXI_OPENAI_OUTPUT_PER_MILLION:-}
+      AXI_NIM_INPUT_PER_MILLION: ${AXI_NIM_INPUT_PER_MILLION:-}
+      AXI_NIM_OUTPUT_PER_MILLION: ${AXI_NIM_OUTPUT_PER_MILLION:-}
+      AXI_ANTHROPIC_INPUT_PER_MILLION: ${AXI_ANTHROPIC_INPUT_PER_MILLION:-}
+      AXI_ANTHROPIC_OUTPUT_PER_MILLION: ${AXI_ANTHROPIC_OUTPUT_PER_MILLION:-}
+      AXI_NIM_KEY: ${AXI_NIM_KEY:-}
+      AXI_ANTHROPIC_KEY: ${AXI_ANTHROPIC_KEY:-}
+    extra_hosts: ["host.docker.internal:host-gateway"]
     command: ["python","-m","apps.worker.main"]
     healthcheck:
-      test: ["CMD","python","-c","from redis import Redis; from apps.api.axi.config import Settings; assert Redis.from_url(Settings().cache()).get('axi:worker:heartbeat')"]
+      test: ["CMD","python","-c","import socket; from redis import Redis; from apps.api.axi.config import Settings; assert Redis.from_url(Settings().cache()).get('axi:worker:heartbeat:'+socket.gethostname())"]
       interval: 5s
       timeout: 5s
       retries: 20

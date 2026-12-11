@@ -1,8 +1,11 @@
+import json
 from typing import Annotated
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Header, Query, Response
 from sqlalchemy import text
+
+from packages.telemetry.metrics import carrier
 
 from .auth import CSRF_DOC, DB, Fault, Member, User
 from .schemas import Event, NewRun, Run
@@ -45,7 +48,15 @@ async def submit(
 ) -> Run:
     if not can_submit(role):
         raise Fault(403, "submission_forbidden")
-    args = {"t": tenant_id, "u": user, "key": key, "fp": digest(body.model_dump_json())}
+    from packages.agents.policy import Options
+    from packages.providers.catalog import enabled
+
+    canonical = (
+        body.model_dump_json(exclude={"options"})
+        if body.options == Options()
+        else body.model_dump_json()
+    )
+    args = {"t": tenant_id, "u": user, "key": key, "fp": digest(canonical)}
     lock_key = f"{tenant_id}/{user}/{key}"
     await db.execute(
         text("SELECT pg_advisory_xact_lock(hashtextextended(:key,0))"), {"key": lock_key}
@@ -63,11 +74,29 @@ async def submit(
             raise Fault(409, "idempotency_conflict")
         response.status_code = 200
         return await owned(db, tenant_id, user, prior.run_id, role)
+    if body.provider not in enabled():
+        raise Fault(422, "provider_disabled")
+    available = (
+        await db.execute(
+            text(
+                "SELECT 1 FROM provider_configurations WHERE tenant_id=:t AND name=:p AND model=:m"
+            ),
+            {"t": tenant_id, "p": body.provider, "m": enabled()[body.provider]},
+        )
+    ).scalar()
+    if not available:
+        raise Fault(422, "provider_not_provisioned")
     run_id = uuid4()
     await db.execute(
-        text("""INSERT INTO workflow_runs(id,tenant_id,owner_id,objective,provider,status)
-        VALUES(:r,:t,:u,:objective,:provider,'CREATED')"""),
-        {**args, "r": run_id, "objective": body.objective, "provider": body.provider},
+        text("""INSERT INTO workflow_runs(id,tenant_id,owner_id,objective,provider,status,options)
+        VALUES(:r,:t,:u,:objective,:provider,'CREATED',CAST(:opts AS jsonb))"""),
+        {
+            **args,
+            "r": run_id,
+            "objective": body.objective,
+            "provider": body.provider,
+            "opts": body.options.model_dump_json(),
+        },
     )
     await db.execute(
         text("INSERT INTO jobs(id,tenant_id,run_id,status) VALUES(:j,:t,:r,'queued')"),
@@ -75,9 +104,9 @@ async def submit(
     )
     await db.execute(
         text(
-            "INSERT INTO workflow_events(tenant_id,run_id,seq,kind) VALUES(:t,:r,1,'run.created')"
+            "INSERT INTO workflow_events(tenant_id,run_id,seq,kind,details) VALUES(:t,:r,1,'run.created',CAST(:trace AS jsonb))"
         ),
-        {"t": tenant_id, "r": run_id},
+        {"t": tenant_id, "r": run_id, "trace": json.dumps(carrier())},
     )
     await db.execute(
         text("INSERT INTO idempotency_records VALUES(:t,:u,:key,:fp,:r)"), {**args, "r": run_id}

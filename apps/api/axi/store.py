@@ -13,6 +13,9 @@ def sessions_for(settings: Settings) -> async_sessionmaker[AsyncSession]:
         connect_args={"connect_timeout": 3},
         hide_parameters=True,
     )
+    from packages.telemetry.metrics import instrument_db
+
+    instrument_db(engine.sync_engine)
     return async_sessionmaker(engine, expire_on_commit=False)
 
 

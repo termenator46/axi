@@ -39,12 +39,12 @@ def main() -> None:
         second = client.post(path, json=body, headers=headers)
         assert second.status_code == 200 and second.json()["id"] == first.json()["id"]
         events = f"{path}/{first.json()['id']}/events"
-        for _ in range(50):
-            if [e["kind"] for e in client.get(events).json()] == ["run.created", "intake.prepared"]:
+        for _ in range(240):
+            if [e["kind"] for e in client.get(events).json()][-1:] == ["run.completed"]:
                 break
             time.sleep(0.25)
         else:
-            raise RuntimeError("Worker did not prepare the intake")
+            raise RuntimeError("Workflow did not complete")
         assert client.post("/v1/auth/logout", headers=headers).status_code == 204
         assert client.get(events).status_code == 401
         print("HTTP smoke passed: readiness, login, create, replay, worker event, logout.")

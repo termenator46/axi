@@ -1,45 +1,51 @@
-# Foundation architecture
+# Runtime architecture
 
-A single Python codebase exposes two process entry points. FastAPI authenticates requests, applies tenant membership and ownership checks and commits commands. A separate worker borrows the next ready row, runs deterministic intake checks in memory and appends its result in the same transaction. A failure before commit releases the row for another worker.
+A run is an investigation owned by a user inside a tenant. The client chooses an objective, a registered provider and a bounded scenario. Model output can suggest investigation checks. The host selects tools, restricts destinations and decides whether a report may be delivered.
 
 ```mermaid
 flowchart TD
-  Client["Local API client"] --> API["FastAPI"]
-  API --> Auth["Session, membership and CSRF"]
-  Auth --> DB[("PostgreSQL")]
-  API --> Cache["Redis login limit"]
-  Worker["Intake worker"] <--> DB
-  Worker --> Demo["Deterministic provider"]
-  Worker --> Cache
+  UI["Next.js workspace"] --> API["FastAPI · session and policy"]
+  Client["API client"] --> API
+  API --> DB[("PostgreSQL · runs, events, checkpoints")]
+  API --> Redis[("Redis · login limits")]
+  Worker["LangGraph worker"] <--> DB
+  Worker --> Redis
+  Worker --> Model["Configured planner"]
+  Worker --> MCP["MCP tool gateway"]
+  MCP --> Vectors[("Tenant passages · pgvector")]
+  MCP --> Records["Registered synthetic observations"]
 ```
 
-## Storage and consistency
+## Executing one run
 
-| Table | Purpose and invariant |
-|---|---|
-| users, tenants, roles, memberships | Unique normalized login, unique tenant name, predefined roles and one role per tenant/user pair. |
-| sessions | SHA-256 digests of high-entropy opaque session/CSRF values, user and absolute expiry. Logout deletes the row. |
-| provider_configurations | Tenant-scoped name, kind and model identifier. No provider API credential column. |
-| workflow_runs | Owner membership and provider configuration are constrained to the same tenant by composite foreign keys. |
-| jobs | Unique job per run, pending partial index and transaction-scoped row lock. |
-| workflow_events | Composite primary key prevents duplicate per-run sequence numbers. |
-| idempotency_records | Unique caller/tenant/key, normalized request fingerprint and a reference to that caller's run. |
+1. The API resolves the session, current membership and CSRF proof. A single SQL transaction creates a run, initial event, job and user-scoped idempotency record. A repeated key reuses the result if the normalized request hash matches.
+2. A worker obtains a PostgreSQL session advisory lock for the run. The planner produces typed checks. The supervisor derives a scenario-specific task list and checks tool permissions. Each stage records its start and result in the journal.
+3. Document retrieval and observation reads can run concurrently. Document research skips the API branch. The report node joins the evidence. The validator requires every stated observation to match an exact source excerpt.
+4. A requested delivery parks at a LangGraph interrupt. A different authorized reviewer confirms the hash of the exact report. A resumed worker inserts the report into the local inbox once. Denial cancels it. The API streams ordered events using resumable SSE.
+5. A process may exit between commit and checkpoint. The event journal reuses completed stage results. For an external model call with an unknown result, the worker fails closed to avoid repeating a possibly billed request. Workflow deadlines include time spent waiting for review.
 
-A PostgreSQL advisory transaction lock serializes identical caller keys at READ COMMITTED isolation. A replay compares the normalized body after acquiring the lock. The run, job, initial event and replay record commit together. Pgvector is installed and readiness-checked. Embeddings and vector search are future work.
+```mermaid
+flowchart TD
+  Plan["Planner"] --> S["Supervisor and budgets"]
+  S --> R["Document research"]
+  S --> X["Registered observations"]
+  R --> J["Compose and validate"]
+  X --> J
+  J -->|Read only| C["Complete"]
+  J -->|Delivery| H["Checkpoint for review"]
+  H -->|Approve| I["Write once to local inbox"]
+  H -->|Deny or expire| F["Cancel or fail"]
+  I --> C
+```
 
-The worker scans tenants, sets a transaction-local tenant context, and selects one waiting job per tenant using FOR UPDATE SKIP LOCKED. Reads and state updates share one transaction with the deterministic provider. This short operation has no external side effects. Slow external calls require separate leases and a reconciliation journal in the next phase. Redis keeps short-lived per-peer login counters and a worker heartbeat. Durable work is discoverable in PostgreSQL even after Redis restarts.
+## Persistence and retrieval
 
-## Provider boundary
+Identity tables hold users, tenants, roles, memberships and hashed sessions. Run tables hold provider metadata, jobs, ordered events and idempotency records. The second migration adds passages, approval decisions, evaluated results and deliveries. LangGraph stores checkpoint data in its own schema. Foreign keys bind child records to their tenant. Forced row-level policies scope operational tables and graph threads. The owner credential is reserved for migration and provisioning.
 
-The provider protocol accepts an objective and an optional set of server-defined tool schemas. The normalized result carries an optional plan, proposed calls, optional observed usage and optional dollar estimate. OpenAIResponses uses an injected AsyncClient, fixed OpenAI origin, opt-in retries and explicit deadlines. The adapter validates outputs and tool arguments. It returns proposals to its caller without executing tools. Standard-rate estimates use caller-supplied per-million prices. Cache discounts and invoicing adjustments are outside this estimate. Unknown usage remains null.
+Documents are split into overlapping word windows and tagged with a content/chunking version. A per-document transaction lock serializes version activation. The tokenizer truncates at 512 tokens. A quantized multilingual E5 encoder runs locally with ONNX Runtime. Mean pooling, normalization and exact cosine search yield ranked passages in a tenant collection. A historical version can be queried explicitly. Exact search suits a small corpus and provides a reproducible reference for later indexing experiments.
 
-The workflow endpoint enables only the demo provider. OpenAI is callable from Python and tested with a controlled HTTP transport. Its key is passed as a SecretStr by application code. Anthropic Messages and NVIDIA NIM appear in typed integration descriptors. LangGraph checkpoints and authorized MCP calls start in later phases.
+## Operations and boundaries
 
-## Module map
+FastAPI and the worker emit structured events, low-cardinality Prometheus measurements and optional OpenTelemetry spans. Trace context follows the job into the worker. Model cost uses operator-supplied prices where available. Unpriced calls remain unknown. The default dashboards expose durations, tool work, tokens and failure signals. A collector debug exporter demonstrates delivery of traces and retains no searchable trace history.
 
-- apps/api/axi/config.py, main.py, auth.py and security.py handle settings, HTTP lifecycle, sessions and policy.
-- apps/api/axi/runs.py, schemas.py and store.py handle intake contracts and PostgreSQL access.
-- apps/api/axi/admin.py provisions a synthetic tenant, a new user and its initial demo configuration.
-- apps/worker/main.py prepares queued intakes. packages/providers contains contracts and implementations.
-- migrations/, infrastructure/docker/ and compose.yaml configure schema, roles, credentials and services.
-- apps/web/ holds the Next.js scaffold. tests/ and scripts/ cover contracts and runnable verification.
+The supported execution surface contains three evidence tools. Optional network MCP is deployment-configured, credentialed and schema-pinned. Source content is untrusted evidence. The current planner can change investigation checks and retrieval context. Report assertions and side effects remain deterministic. Horizontal scaling, tenancy under a compromised runtime credential and production backup recovery require separate qualification.

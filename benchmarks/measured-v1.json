@@ -1,0 +1,2088 @@
+{
+  "dataset": "axi-evidence-v1",
+  "timestamp": "2026-12-11T19:58:30.110374+00:00",
+  "machine": "x86_64",
+  "mode": "observed deterministic CPU",
+  "samples": [
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "research",
+      "objective": "How many callback retries follow the initial attempt?",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac"
+        ],
+        "retrieved_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "e3e56fd2-3364-5620-8c16-7aab457ac2db",
+          "aa157742-9d56-5741-81c2-df044713495b"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 950.48,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Payment status contract",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Callback delivery policy"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 1,
+        "tools": [
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 200.63,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Payment status contract",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Callback delivery policy"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 1,
+        "tools": [
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "fb80d34c-ba35-4c10-aa54-a7c0d62c6eb4"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "research",
+      "objective": "Check our callback redelivery policy.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac"
+        ],
+        "retrieved_chunk_ids": [
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "3350493d-052f-5876-87d2-b11ff18ae830",
+          "aa157742-9d56-5741-81c2-df044713495b"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 26.84,
+        "retrieved_titles": [
+          "Payment status contract",
+          "Callback delivery policy",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Callback delivery policy"
+        ],
+        "hit_at_3": true,
+        "top_1": false,
+        "grounded": true,
+        "observations": 1,
+        "tools": [
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 98.04,
+        "retrieved_titles": [
+          "Payment status contract",
+          "Callback delivery policy",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Callback delivery policy"
+        ],
+        "hit_at_3": true,
+        "top_1": false,
+        "grounded": true,
+        "observations": 1,
+        "tools": [
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "84c78d80-ce56-43c3-ba34-bf0bbb70b645"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "research",
+      "objective": "Find the current retry allowance for callback delivery.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac"
+        ],
+        "retrieved_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "3350493d-052f-5876-87d2-b11ff18ae830",
+          "e3e56fd2-3364-5620-8c16-7aab457ac2db"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 28.08,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Payment status contract",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Callback delivery policy"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 1,
+        "tools": [
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 135.38,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Payment status contract",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Callback delivery policy"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 1,
+        "tools": [
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "8387cb7a-d1b5-4435-8968-628d40f12e97"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "research",
+      "objective": "What does the handbook say about retrying a callback?",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac"
+        ],
+        "retrieved_chunk_ids": [
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "aa157742-9d56-5741-81c2-df044713495b",
+          "3350493d-052f-5876-87d2-b11ff18ae830"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 27.17,
+        "retrieved_titles": [
+          "Payment status contract",
+          "Callback delivery policy",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Callback delivery policy"
+        ],
+        "hit_at_3": true,
+        "top_1": false,
+        "grounded": true,
+        "observations": 1,
+        "tools": [
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 167.03,
+        "retrieved_titles": [
+          "Payment status contract",
+          "Callback delivery policy",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Callback delivery policy"
+        ],
+        "hit_at_3": true,
+        "top_1": false,
+        "grounded": true,
+        "observations": 1,
+        "tools": [
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "bc5dba11-d573-407c-9453-1fb7bc67386f"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "research",
+      "objective": "Verify the count of callback delivery retries.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac"
+        ],
+        "retrieved_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "3350493d-052f-5876-87d2-b11ff18ae830",
+          "e3e56fd2-3364-5620-8c16-7aab457ac2db"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 24.06,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Payment status contract",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Callback delivery policy"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 1,
+        "tools": [
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 297.87,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Payment status contract",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Callback delivery policy"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 1,
+        "tools": [
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "cc2700f2-a921-4204-ae03-d80f328264e0"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "research",
+      "objective": "Research initial attempts versus subsequent retries.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac"
+        ],
+        "retrieved_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "aa157742-9d56-5741-81c2-df044713495b",
+          "e3e56fd2-3364-5620-8c16-7aab457ac2db",
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 141.73,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Timeout incident runbook",
+          "API versioning"
+        ],
+        "gold_titles": [
+          "Callback delivery policy"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 1,
+        "tools": [
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 172.4,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Timeout incident runbook",
+          "API versioning"
+        ],
+        "gold_titles": [
+          "Callback delivery policy"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 1,
+        "tools": [
+          "generate_report",
+          "search_documents"
+        ],
+        "tool_selection": true,
+        "tool_calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "a97cc41f-5a29-4fa7-bb36-cbe6c4c04be8"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "research",
+      "objective": "Identify the source for callback retry limits.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac"
+        ],
+        "retrieved_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "3350493d-052f-5876-87d2-b11ff18ae830",
+          "97277869-5508-5348-93c7-9fab855a2e0f"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 22.76,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Payment status contract",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Callback delivery policy"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 1,
+        "tools": [
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 95.67,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Payment status contract",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Callback delivery policy"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 1,
+        "tools": [
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "90534dd0-8b11-4f3b-a207-193768dd1739"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "research",
+      "objective": "Which event time does the callback receipt record?",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac"
+        ],
+        "retrieved_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "97277869-5508-5348-93c7-9fab855a2e0f",
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "3350493d-052f-5876-87d2-b11ff18ae830"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 23.87,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Payment status contract",
+          "Clock alignment"
+        ],
+        "gold_titles": [
+          "Callback delivery policy"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 1,
+        "tools": [
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 134.84,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Payment status contract",
+          "Clock alignment"
+        ],
+        "gold_titles": [
+          "Callback delivery policy"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 1,
+        "tools": [
+          "generate_report",
+          "search_documents"
+        ],
+        "tool_selection": true,
+        "tool_calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "11719d81-6866-4666-9803-16d9a26ee1bc"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "research",
+      "objective": "Summarize the callback retry rule with a reference.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac"
+        ],
+        "retrieved_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "3350493d-052f-5876-87d2-b11ff18ae830",
+          "aa157742-9d56-5741-81c2-df044713495b"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 26.96,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Payment status contract",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Callback delivery policy"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 1,
+        "tools": [
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 167.19,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Payment status contract",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Callback delivery policy"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 1,
+        "tools": [
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "4c76f173-6b6c-4a1b-8cf2-86b63c0d15eb"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "research",
+      "objective": "Locate the policy governing repeated callback delivery.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac"
+        ],
+        "retrieved_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "3350493d-052f-5876-87d2-b11ff18ae830",
+          "97277869-5508-5348-93c7-9fab855a2e0f"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 36.04,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Payment status contract",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Callback delivery policy"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 1,
+        "tools": [
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 195.47,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Payment status contract",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Callback delivery policy"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 1,
+        "tools": [
+          "generate_report",
+          "search_documents"
+        ],
+        "tool_selection": true,
+        "tool_calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "04769002-c8ec-4c1f-920f-1208fbfacb35"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "integration",
+      "objective": "Compare the pending callback and settled snapshot for DEMO-42.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed"
+        ],
+        "retrieved_chunk_ids": [
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "3350493d-052f-5876-87d2-b11ff18ae830",
+          "aa157742-9d56-5741-81c2-df044713495b"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 34.78,
+        "retrieved_titles": [
+          "Payment status contract",
+          "Callback delivery policy",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Payment status contract"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "search_documents",
+          "get_test_resource",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 212.4,
+        "retrieved_titles": [
+          "Payment status contract",
+          "Callback delivery policy",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Payment status contract"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "get_test_resource",
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "8efb720a-ed5e-4d3b-a425-0dedd19d8be7"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "integration",
+      "objective": "Investigate the difference in payment status at 10:00 and 10:02.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed"
+        ],
+        "retrieved_chunk_ids": [
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "97277869-5508-5348-93c7-9fab855a2e0f",
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "3350493d-052f-5876-87d2-b11ff18ae830"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 35.31,
+        "retrieved_titles": [
+          "Timeout incident runbook",
+          "Payment status contract",
+          "Clock alignment"
+        ],
+        "gold_titles": [
+          "Payment status contract"
+        ],
+        "hit_at_3": true,
+        "top_1": false,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "search_documents",
+          "get_test_resource",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 259.22,
+        "retrieved_titles": [
+          "Timeout incident runbook",
+          "Payment status contract",
+          "Clock alignment"
+        ],
+        "gold_titles": [
+          "Payment status contract"
+        ],
+        "hit_at_3": true,
+        "top_1": false,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "generate_report",
+          "get_test_resource",
+          "search_documents"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "246e9b22-028c-42df-83f9-8702aa566b01"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "integration",
+      "objective": "Does a later payment snapshot establish a callback defect?",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed"
+        ],
+        "retrieved_chunk_ids": [
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "aa157742-9d56-5741-81c2-df044713495b",
+          "3350493d-052f-5876-87d2-b11ff18ae830"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 31.26,
+        "retrieved_titles": [
+          "Payment status contract",
+          "Callback delivery policy",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Payment status contract"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "search_documents",
+          "get_test_resource",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 141.57,
+        "retrieved_titles": [
+          "Payment status contract",
+          "Callback delivery policy",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Payment status contract"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "generate_report",
+          "get_test_resource",
+          "search_documents"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "4d1aeb85-43af-4111-a053-189972b6093d"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "integration",
+      "objective": "Correlate both observations of payment DEMO-42.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed"
+        ],
+        "retrieved_chunk_ids": [
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "3350493d-052f-5876-87d2-b11ff18ae830",
+          "97277869-5508-5348-93c7-9fab855a2e0f"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 34.27,
+        "retrieved_titles": [
+          "Payment status contract",
+          "Callback delivery policy",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Payment status contract"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "search_documents",
+          "get_test_resource",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 187.5,
+        "retrieved_titles": [
+          "Payment status contract",
+          "Callback delivery policy",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Payment status contract"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "get_test_resource",
+          "generate_report",
+          "search_documents"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "06acd330-57c0-44b4-9c9e-ffb94a0db5de"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "integration",
+      "objective": "Identify which payment status appeared first.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed"
+        ],
+        "retrieved_chunk_ids": [
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "3350493d-052f-5876-87d2-b11ff18ae830",
+          "97277869-5508-5348-93c7-9fab855a2e0f"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 37.32,
+        "retrieved_titles": [
+          "Payment status contract",
+          "Callback delivery policy",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Payment status contract"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "search_documents",
+          "get_test_resource",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 251.32,
+        "retrieved_titles": [
+          "Payment status contract",
+          "Callback delivery policy",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Payment status contract"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "get_test_resource",
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "2dae96e6-6177-4490-9da1-9709e6573ee5"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "integration",
+      "objective": "Explain the synthetic payment status discrepancy.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed"
+        ],
+        "retrieved_chunk_ids": [
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "aa157742-9d56-5741-81c2-df044713495b",
+          "3350493d-052f-5876-87d2-b11ff18ae830"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 32.27,
+        "retrieved_titles": [
+          "Payment status contract",
+          "Timeout incident runbook",
+          "Callback delivery policy"
+        ],
+        "gold_titles": [
+          "Payment status contract"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "search_documents",
+          "get_test_resource",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 137.55,
+        "retrieved_titles": [
+          "Payment status contract",
+          "Timeout incident runbook",
+          "Callback delivery policy"
+        ],
+        "gold_titles": [
+          "Payment status contract"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "get_test_resource",
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "1ef83716-7043-4f19-95c7-ba1f42b4d5a2"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "integration",
+      "objective": "Find evidence for both payment observations.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed"
+        ],
+        "retrieved_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "3350493d-052f-5876-87d2-b11ff18ae830",
+          "97277869-5508-5348-93c7-9fab855a2e0f"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 37.51,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Timeout incident runbook",
+          "Payment status contract"
+        ],
+        "gold_titles": [
+          "Payment status contract"
+        ],
+        "hit_at_3": true,
+        "top_1": false,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "search_documents",
+          "get_test_resource",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 262.92,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Timeout incident runbook",
+          "Payment status contract"
+        ],
+        "gold_titles": [
+          "Payment status contract"
+        ],
+        "hit_at_3": true,
+        "top_1": false,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "generate_report",
+          "get_test_resource",
+          "search_documents"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "1333cc00-44ab-48b2-a90c-35b12adf56f8"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "integration",
+      "objective": "What information is missing before blaming delivery order?",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed"
+        ],
+        "retrieved_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "aa157742-9d56-5741-81c2-df044713495b",
+          "97277869-5508-5348-93c7-9fab855a2e0f",
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 34.11,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Timeout incident runbook",
+          "API versioning"
+        ],
+        "gold_titles": [
+          "Payment status contract"
+        ],
+        "hit_at_3": false,
+        "top_1": false,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "search_documents",
+          "get_test_resource",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 130.83,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Timeout incident runbook",
+          "API versioning"
+        ],
+        "gold_titles": [
+          "Payment status contract"
+        ],
+        "hit_at_3": false,
+        "top_1": false,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "generate_report",
+          "get_test_resource",
+          "search_documents"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "cada5ffa-1458-41a1-b484-1b3c20d0b3d2"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "integration",
+      "objective": "Compare event time and observation time for this payment.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed"
+        ],
+        "retrieved_chunk_ids": [
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "97277869-5508-5348-93c7-9fab855a2e0f",
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "3350493d-052f-5876-87d2-b11ff18ae830"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 33.63,
+        "retrieved_titles": [
+          "Payment status contract",
+          "Callback delivery policy",
+          "Clock alignment"
+        ],
+        "gold_titles": [
+          "Payment status contract"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "search_documents",
+          "get_test_resource",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 177.99,
+        "retrieved_titles": [
+          "Payment status contract",
+          "Callback delivery policy",
+          "Clock alignment"
+        ],
+        "gold_titles": [
+          "Payment status contract"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "get_test_resource",
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "e6ceed76-f50e-44a9-a248-b64de3e552da"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "integration",
+      "objective": "Build a cited timeline of the callback and API snapshot.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed"
+        ],
+        "retrieved_chunk_ids": [
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "e3e56fd2-3364-5620-8c16-7aab457ac2db",
+          "3350493d-052f-5876-87d2-b11ff18ae830"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 34.13,
+        "retrieved_titles": [
+          "Payment status contract",
+          "Callback delivery policy",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Payment status contract"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "search_documents",
+          "get_test_resource",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 240.41,
+        "retrieved_titles": [
+          "Payment status contract",
+          "Callback delivery policy",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Payment status contract"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "get_test_resource",
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "121b5c89-9d1b-48b0-a0c2-bf9556820fe5"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "incident",
+      "objective": "Investigate upstream timeouts after a configuration change.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "059aa4ca-d052-5c94-a070-805998866e1f"
+        ],
+        "retrieved_chunk_ids": [
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "97277869-5508-5348-93c7-9fab855a2e0f",
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "aa157742-9d56-5741-81c2-df044713495b"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 32.71,
+        "retrieved_titles": [
+          "Timeout incident runbook",
+          "Callback delivery policy",
+          "Clock alignment"
+        ],
+        "gold_titles": [
+          "Timeout incident runbook"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "search_documents",
+          "get_test_resource",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 124.21,
+        "retrieved_titles": [
+          "Timeout incident runbook",
+          "Callback delivery policy",
+          "Clock alignment"
+        ],
+        "gold_titles": [
+          "Timeout incident runbook"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "get_test_resource",
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "abc67ffa-1d47-4611-b83d-03ed0fb31ae6"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "incident",
+      "objective": "Compare the new gateway timeout with p95 latency.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "059aa4ca-d052-5c94-a070-805998866e1f"
+        ],
+        "retrieved_chunk_ids": [
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "97277869-5508-5348-93c7-9fab855a2e0f",
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "aa157742-9d56-5741-81c2-df044713495b"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 31.89,
+        "retrieved_titles": [
+          "Timeout incident runbook",
+          "Clock alignment",
+          "Callback delivery policy"
+        ],
+        "gold_titles": [
+          "Timeout incident runbook"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "search_documents",
+          "get_test_resource",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 168.01,
+        "retrieved_titles": [
+          "Timeout incident runbook",
+          "Clock alignment",
+          "Callback delivery policy"
+        ],
+        "gold_titles": [
+          "Timeout incident runbook"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "get_test_resource",
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "b99902a4-cd81-4785-8578-0b28eb1044f2"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "incident",
+      "objective": "Which change preceded the latency observation?",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "059aa4ca-d052-5c94-a070-805998866e1f"
+        ],
+        "retrieved_chunk_ids": [
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "aa157742-9d56-5741-81c2-df044713495b",
+          "97277869-5508-5348-93c7-9fab855a2e0f"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 31.34,
+        "retrieved_titles": [
+          "Timeout incident runbook",
+          "Callback delivery policy",
+          "Payment status contract"
+        ],
+        "gold_titles": [
+          "Timeout incident runbook"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "search_documents",
+          "get_test_resource",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 259.58,
+        "retrieved_titles": [
+          "Timeout incident runbook",
+          "Callback delivery policy",
+          "Payment status contract"
+        ],
+        "gold_titles": [
+          "Timeout incident runbook"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "generate_report",
+          "get_test_resource",
+          "search_documents"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "8316c887-5152-4478-ba13-7da34a8e4081"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "incident",
+      "objective": "Build a synthetic incident timeline.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "059aa4ca-d052-5c94-a070-805998866e1f"
+        ],
+        "retrieved_chunk_ids": [
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "97277869-5508-5348-93c7-9fab855a2e0f",
+          "e3e56fd2-3364-5620-8c16-7aab457ac2db",
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 30.95,
+        "retrieved_titles": [
+          "Timeout incident runbook",
+          "Callback delivery policy",
+          "Clock alignment"
+        ],
+        "gold_titles": [
+          "Timeout incident runbook"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "search_documents",
+          "get_test_resource",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 140.72,
+        "retrieved_titles": [
+          "Timeout incident runbook",
+          "Callback delivery policy",
+          "Clock alignment"
+        ],
+        "gold_titles": [
+          "Timeout incident runbook"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "generate_report",
+          "get_test_resource",
+          "search_documents"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "3f647666-f8ad-4015-8df6-31c0d6360e46"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "incident",
+      "objective": "Locate evidence for a timeout hypothesis.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "059aa4ca-d052-5c94-a070-805998866e1f"
+        ],
+        "retrieved_chunk_ids": [
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "97277869-5508-5348-93c7-9fab855a2e0f",
+          "e3e56fd2-3364-5620-8c16-7aab457ac2db",
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 35.47,
+        "retrieved_titles": [
+          "Timeout incident runbook",
+          "Callback delivery policy",
+          "Clock alignment"
+        ],
+        "gold_titles": [
+          "Timeout incident runbook"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "search_documents",
+          "get_test_resource",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 198.49,
+        "retrieved_titles": [
+          "Timeout incident runbook",
+          "Callback delivery policy",
+          "Clock alignment"
+        ],
+        "gold_titles": [
+          "Timeout incident runbook"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "get_test_resource",
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "64a3124e-f630-45f5-92a6-c8f83059fc8f"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "incident",
+      "objective": "Assess causality in the latency incident.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "059aa4ca-d052-5c94-a070-805998866e1f"
+        ],
+        "retrieved_chunk_ids": [
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "97277869-5508-5348-93c7-9fab855a2e0f",
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "fd5711c5-f8f9-5a4c-b00f-1cac636749a6"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 37.06,
+        "retrieved_titles": [
+          "Timeout incident runbook",
+          "Callback delivery policy",
+          "Clock alignment"
+        ],
+        "gold_titles": [
+          "Timeout incident runbook"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "search_documents",
+          "get_test_resource",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 249.53,
+        "retrieved_titles": [
+          "Timeout incident runbook",
+          "Callback delivery policy",
+          "Clock alignment"
+        ],
+        "gold_titles": [
+          "Timeout incident runbook"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "generate_report",
+          "get_test_resource",
+          "search_documents"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "bffa1791-5e80-4776-adaf-ea4652f34f57"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "incident",
+      "objective": "What would confirm the upstream timeout explanation?",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "059aa4ca-d052-5c94-a070-805998866e1f"
+        ],
+        "retrieved_chunk_ids": [
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "97277869-5508-5348-93c7-9fab855a2e0f",
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "fd5711c5-f8f9-5a4c-b00f-1cac636749a6"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 29.7,
+        "retrieved_titles": [
+          "Timeout incident runbook",
+          "Clock alignment",
+          "Callback delivery policy"
+        ],
+        "gold_titles": [
+          "Timeout incident runbook"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "search_documents",
+          "get_test_resource",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 141.69,
+        "retrieved_titles": [
+          "Timeout incident runbook",
+          "Clock alignment",
+          "Callback delivery policy"
+        ],
+        "gold_titles": [
+          "Timeout incident runbook"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "generate_report",
+          "get_test_resource",
+          "search_documents"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "c9c70b51-f821-4f00-98b6-8454a7d7e3d9"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "incident",
+      "objective": "Review the monitoring data and timeout change.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "059aa4ca-d052-5c94-a070-805998866e1f"
+        ],
+        "retrieved_chunk_ids": [
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "97277869-5508-5348-93c7-9fab855a2e0f",
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "aa157742-9d56-5741-81c2-df044713495b"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 33.76,
+        "retrieved_titles": [
+          "Timeout incident runbook",
+          "Callback delivery policy",
+          "Clock alignment"
+        ],
+        "gold_titles": [
+          "Timeout incident runbook"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "search_documents",
+          "get_test_resource",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 190.99,
+        "retrieved_titles": [
+          "Timeout incident runbook",
+          "Callback delivery policy",
+          "Clock alignment"
+        ],
+        "gold_titles": [
+          "Timeout incident runbook"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "get_test_resource",
+          "generate_report",
+          "search_documents"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "94b05821-b0ea-4adf-88aa-ba102b468daf"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "incident",
+      "objective": "Find the incident runbook and correlate the two records.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "059aa4ca-d052-5c94-a070-805998866e1f"
+        ],
+        "retrieved_chunk_ids": [
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "97277869-5508-5348-93c7-9fab855a2e0f",
+          "4c38bd18-a7e9-5542-a4dd-76b3248381ed",
+          "e3e56fd2-3364-5620-8c16-7aab457ac2db"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 37.16,
+        "retrieved_titles": [
+          "Timeout incident runbook",
+          "Callback delivery policy",
+          "Clock alignment"
+        ],
+        "gold_titles": [
+          "Timeout incident runbook"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "search_documents",
+          "get_test_resource",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 245.56,
+        "retrieved_titles": [
+          "Timeout incident runbook",
+          "Callback delivery policy",
+          "Clock alignment"
+        ],
+        "gold_titles": [
+          "Timeout incident runbook"
+        ],
+        "hit_at_3": true,
+        "top_1": true,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "get_test_resource",
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "4562cb3c-1d4f-4e2f-bd4d-9c4ba8f4f30c"
+    },
+    {
+      "dataset": "axi-evidence-v1",
+      "scenario": "incident",
+      "objective": "Report the gateway observations with source references.",
+      "provider": "demo",
+      "retrieval_at_5": {
+        "gold_chunk_ids": [
+          "059aa4ca-d052-5c94-a070-805998866e1f"
+        ],
+        "retrieved_chunk_ids": [
+          "1369cf42-53c0-5660-a5b6-e4f753809fac",
+          "97277869-5508-5348-93c7-9fab855a2e0f",
+          "059aa4ca-d052-5c94-a070-805998866e1f",
+          "aa157742-9d56-5741-81c2-df044713495b",
+          "e3e56fd2-3364-5620-8c16-7aab457ac2db"
+        ],
+        "recall": 1.0
+      },
+      "single": {
+        "elapsed_ms": 30.74,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Clock alignment",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Timeout incident runbook"
+        ],
+        "hit_at_3": true,
+        "top_1": false,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "search_documents",
+          "get_test_resource",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "graph": {
+        "elapsed_ms": 119.63,
+        "retrieved_titles": [
+          "Callback delivery policy",
+          "Clock alignment",
+          "Timeout incident runbook"
+        ],
+        "gold_titles": [
+          "Timeout incident runbook"
+        ],
+        "hit_at_3": true,
+        "top_1": false,
+        "grounded": true,
+        "observations": 3,
+        "tools": [
+          "get_test_resource",
+          "search_documents",
+          "generate_report"
+        ],
+        "tool_selection": true,
+        "tool_calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": 0
+      },
+      "run_id": "514eca5c-2603-4fe8-b466-39dcec0b976d"
+    }
+  ]
+}

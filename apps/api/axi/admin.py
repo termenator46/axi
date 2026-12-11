@@ -38,11 +38,14 @@ def provision(url: str, tenant: str, login: str, password: str, role: str) -> st
                 {"tenant": tenant_id, "user": user_id, "role": role},
             )
             db.execute(text("SELECT set_config('axi.tenant_id',:t,true)"), {"t": str(tenant_id)})
-            db.execute(
-                text("""INSERT INTO provider_configurations VALUES(:t,'demo','demo','demo-v1')
-                ON CONFLICT DO NOTHING"""),
-                {"t": tenant_id},
-            )
+            from packages.providers.catalog import enabled
+
+            for kind, model in enabled().items():
+                db.execute(
+                    text("""INSERT INTO provider_configurations VALUES(:t,:k,:k,:m)
+                    ON CONFLICT(tenant_id,name) DO UPDATE SET model=excluded.model"""),
+                    {"t": tenant_id, "k": kind, "m": model},
+                )
             return str(tenant_id)
     finally:
         engine.dispose()

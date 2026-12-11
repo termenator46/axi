@@ -57,8 +57,22 @@ def create_app(config: Settings | None = None) -> FastAPI:
             await cache.aclose()
             await factory.kw["bind"].dispose()
 
-    app = FastAPI(title="AXI Workflow API", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="AXI Workflow API", version="1.0.0", lifespan=lifespan)
+    from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
+
+    from packages.telemetry.metrics import configure
+    from packages.tools.gateway import fixture
+
+    from .workspace import router as workspace_router
+
+    configure("axi-api")
     app.include_router(router)
+    app.include_router(workspace_router)
+    app.mount("/sandbox", fixture)
+
+    @app.get("/metrics", include_in_schema=False)
+    async def metrics() -> Response:
+        return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
 
     @app.middleware("http")
     async def audit(
@@ -67,7 +81,11 @@ def create_app(config: Settings | None = None) -> FastAPI:
         request.state.request_id = str(uuid4())
         start = monotonic()
         try:
-            response = await call_next(request)
+            from packages.telemetry.metrics import REQUESTS, span
+
+            with span("http.request"):
+                response = await call_next(request)
+            REQUESTS.labels(str(response.status_code // 100) + "xx").inc()
         except Exception:
             response = error(request, 500, "internal_error")
         response.headers["X-Request-ID"] = request.state.request_id
@@ -122,7 +140,7 @@ def create_app(config: Settings | None = None) -> FastAPI:
         vector = (
             await db.execute(text("SELECT extversion FROM pg_extension WHERE extname='vector'"))
         ).scalar_one_or_none()
-        if revision != "0001_foundation" or not vector or not await request.app.state.cache.ping():
+        if revision != "0002_execution" or not vector or not await request.app.state.cache.ping():
             raise Fault(503, "dependencies_not_ready")
         return {"status": "ready", "schema": revision, "pgvector": str(vector)}
 

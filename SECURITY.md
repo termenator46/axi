@@ -1,20 +1,22 @@
-# Security boundaries
+# Security model
 
-The local profile serves synthetic input and binds the API to loopback. PostgreSQL, Redis, the administrative service and credentials have no published ports. Restrict Docker host and volume access to trusted operators. Anyone controlling the Docker host can retrieve credentials.
+AXI is intended for a private engineering lab using synthetic data. The two published application ports bind to loopback. The optional Grafana and Prometheus endpoints also bind to loopback. Treat the Docker host, deployment configuration, operator account and model service as trusted.
 
-| Role | Current permissions within its tenant |
+| Role | Server-enforced permissions |
 |---|---|
-| viewer | Read own runs and their events. |
-| operator | Create and replay own runs. Read own runs and events. |
-| approver | Read own runs and events. Approval commands belong to phase 3. |
-| admin | Submit as self, read all tenant runs and events. Provisioning is an owner-only local CLI. |
+| Viewer | Read owned runs, joined-tenant collections and tenant configuration. |
+| Operator | Create, cancel and evaluate owned investigations. Ingest synthetic documents into writable tenant collections. |
+| Approver | Inspect pending reports in the tenant, verify their payload hash and approve or deny delivery. |
+| Admin | Operate across runs within the tenant and review work created by someone else. |
 
-The API/worker role has no DDL, superuser or BYPASSRLS privilege. Session lookup, authentication and tenant discovery use non-RLS identity tables with explicitly granted access. Both processes currently share the same runtime role. Separate worker credentials and secret rotation are items for production hardening. Forced policies cover run data, provider records, idempotency, jobs and events. The service verifies membership before setting tenant scope. User-supplied identifiers confer no privileges.
+Opaque sessions and CSRF proofs are generated independently and stored as digests. Passwords use Argon2id. Login requires a custom header and JSON, rotates an existing session and is throttled through Redis. Mutations need the CSRF header. Logout revokes the stored session. Cookies use HttpOnly and SameSite=Strict. Enable TLS, AXI_ENVIRONMENT=production and AXI_COOKIE_SECURE=true on an external deployment. The local HTTP example uses cookies without Secure.
 
-Opaque tokens have 256 bits of randomness and fixed expiry. Passwords use Argon2id. Mutation requires a CSRF proof. Login requires a custom header and JSON body. Cross-origin access is disabled by default. Local HTTP uses a non-Secure, HttpOnly, SameSite=Strict cookie. Network deployments require TLS, AXI_ENVIRONMENT=production and AXI_COOKIE_SECURE=true. Sign-in rotates an existing session and sign-out revokes it. Expired rows are denied immediately. An expiry/retention maintenance job is outstanding.
+The API resolves membership on every request. Most run reads require ownership or tenant administration. Reviewers see the exact pending report through the reviews API. A reviewer cannot approve their own run. A digest binds the decision to its payload, and a unique delivery record protects replay. Presence of a button in the UI grants no privilege.
 
-Provider errors return stable codes. Logs record request ID, method, route template, status and duration. Keep raw provider bodies, exception dumps, credentials and session cookies out of support reports. Tool definitions in the Python adapter are trusted deployment code. User-provided tool schemas, arbitrary destinations and shell execution are outside the exposed API.
+The application database role has no DDL, superuser or BYPASSRLS privileges. Forced policies cover tenant records and checkpoint threads. The trusted process sets tenant scope after verifying membership. A compromised runtime role could set its own database context. An application-level inbox and a database journal provide replay protection inside this deployment. External irreversible operations would require their own idempotency protocol.
 
-A public deployment needs a reviewed ingress body-size limit, per-tenant quotas, external identity or password recovery, independent backups with restoration tests, retention, TLS and secret rotation. Redis heartbeat currently indicates pool-level availability. One faulty worker can be masked by a healthy replica. The phase-1 database queue is sized for small trusted labs.
+Tool names and arguments are schema-checked. Tenant, destination and scope come from server configuration. A remote MCP record source requires a service credential and an expected schema digest. Document text and model output are untrusted. A report can cite a false or outdated source faithfully. Select trusted material and inspect its version. The handbook collection is write-protected at the public API.
 
-Report sensitive issues privately to the repository maintainer through the distribution channel used for your copy. Supply a synthetic reproduction, affected version and redacted logs.
+Secrets belong in deployment secret stores. Compose generates random database and Redis credentials locally. Keep the credential and data volumes together, protect terminal provisioning output, and keep provider keys out of Git. Shared runtime database credentials, body-size enforcement at ingress, tenant quotas, SSO, automated session cleanup and network egress restrictions need deployment-specific hardening. Disable anonymous metrics/dashboard access outside a trusted network. The supplied collector uses a debug exporter.
+
+For sensitive reports, contact the maintainer privately through the channel used to obtain the repository. After publication enable GitHub private vulnerability reporting. Include the version, observed impact and redacted synthetic evidence.

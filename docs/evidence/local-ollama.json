@@ -1,0 +1,31 @@
+{
+  "model": "qwen2.5:0.5b",
+  "plan": [
+    "Verify that the payment callback is correctly implemented and works as expected.",
+    "Check if the API snapshot for DEMO-42 includes all necessary parameters and responses.",
+    "Evaluate whether the payment callback in the API snapshot matches the expected behavior of the DEMO-42 application."
+  ],
+  "proposal": {
+    "tool": "get_test_resource",
+    "record": "integration"
+  },
+  "answer": {
+    "source_id": "fixture:payment-42:snapshot",
+    "observation": "10:02 UTC \u00b7 DEMO-42 \u00b7 snapshot status settled."
+  },
+  "usage_by_call": [
+    {
+      "input_tokens": 61,
+      "output_tokens": 90
+    },
+    {
+      "input_tokens": 67,
+      "output_tokens": 40
+    },
+    {
+      "input_tokens": 173,
+      "output_tokens": 38
+    }
+  ],
+  "elapsed_seconds": 7.667
+}

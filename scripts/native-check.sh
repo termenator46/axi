@@ -51,13 +51,28 @@ SQL
 export AXI_TEST_APP_URL="postgresql+psycopg://axi_app:$AXI_APP_BOOT_PASSWORD@127.0.0.1:$pg_port/postgres"
 export AXI_TEST_OWNER_URL="postgresql+psycopg://axi_owner:$PGPASSWORD@127.0.0.1:$pg_port/postgres"
 export AXI_DATABASE_URL="$AXI_TEST_APP_URL" AXI_REDIS_URL="redis://:$redis_password@127.0.0.1:$redis_port/15"
-pytest -q
+AXI_ENABLED_PROVIDERS=demo pytest -q
 AXI_DATABASE_URL="$AXI_TEST_OWNER_URL" alembic upgrade head
 uvicorn apps.api.axi.main:create_app --factory --port "$api_port" --no-access-log --no-proxy-headers >"$scratch/api.log" 2>&1 &
 api_pid=$!
-python -m apps.worker.main >"$scratch/worker.log" 2>&1 &
+AXI_FIXTURE_ORIGIN="http://127.0.0.1:$api_port" python -m apps.worker.main >"$scratch/worker.log" 2>&1 &
 worker_pid=$!
 AXI_SMOKE_BASE="http://127.0.0.1:$api_port" AXI_DATABASE_URL="$AXI_TEST_OWNER_URL" python -m scripts.http_smoke
+probe=()
+if [[ -n "${AXI_BENCHMARK_OUTPUT:-}" ]]; then probe+=(--benchmark "$AXI_BENCHMARK_OUTPUT"); fi
+if [[ "${AXI_BROWSER_TEST:-0}" == 1 ]]; then probe+=(--browser); fi
+if [[ "${AXI_LOCAL_MODEL_TEST:-0}" == 1 ]]; then probe+=(--local-model); fi
+if (( ${#probe[@]} )); then
+  AXI_SMOKE_BASE="http://127.0.0.1:$api_port" AXI_DATABASE_URL="$AXI_TEST_OWNER_URL" python -m scripts.release_probe "${probe[@]}"
+fi
+curl -fsS "http://127.0.0.1:$api_port/metrics" > "$scratch/api-metrics"
+curl -fsS http://127.0.0.1:9101/metrics > "$scratch/worker-metrics"
+rg_check() { grep -Eq "$1" "$2"; }
+rg_check '^axi_http_requests_total' "$scratch/api-metrics"
+rg_check '^axi_tool_seconds_count' "$scratch/worker-metrics"
+rg_check '^axi_workflow_seconds_count [1-9]' "$scratch/worker-metrics"
+echo "Prometheus exposition verified on running API and worker."
+AXI_SMOKE_BASE="http://127.0.0.1:$api_port" AXI_DATABASE_URL="$AXI_TEST_OWNER_URL" python -m scripts.restart_probe park "$scratch/recovery.json"
 fingerprint_sql="SELECT run_id::text || '/' || seq || '/' || kind FROM workflow_events ORDER BY run_id,seq"
 before=$(psql -v ON_ERROR_STOP=1 -Atc "$fingerprint_sql")
 [[ -n "$before" ]]
@@ -71,3 +86,9 @@ start_postgres
 after=$(psql -v ON_ERROR_STOP=1 -Atc "$fingerprint_sql")
 [[ "$before" == "$after" ]]
 echo "Restart verification passed: identical run UUIDs, sequence numbers and event types."
+
+uvicorn apps.api.axi.main:create_app --factory --port "$api_port" --no-access-log --no-proxy-headers >"$scratch/api.log" 2>&1 &
+api_pid=$!
+AXI_FIXTURE_ORIGIN="http://127.0.0.1:$api_port" python -m apps.worker.main >"$scratch/worker.log" 2>&1 &
+worker_pid=$!
+AXI_SMOKE_BASE="http://127.0.0.1:$api_port" python -m scripts.restart_probe resume "$scratch/recovery.json"

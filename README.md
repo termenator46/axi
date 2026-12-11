@@ -1,69 +1,44 @@
 # AXI · Autonomous Execution Intelligence
 
-AXI records technical investigations as tenant-scoped workflows. Its first slice accepts an objective, queues an intake job, prepares deterministic evidence checks and exposes the resulting event history. Start with the synthetic payment example: a callback says pending at 10:00 and a later API snapshot says settled at 10:02. A credible investigation needs both observation times before drawing conclusions.
+**An open-source engineering workbench for evidence-grounded investigations.** Give AXI a technical question. Follow the plan, inspect the records behind each observation and, when delivery is requested, review the exact report before it reaches the local inbox.
 
-**Release 0.1.0 · Foundation.** The API and worker have run against PostgreSQL 16, pgvector and Redis 8. The container definition passed Compose validation. Container builds and the Compose smoke run are pending verification on a Docker host. The OpenAI adapter has offline HTTP contract coverage. Live model verification is outstanding.
+In the included payment investigation, a callback records **pending at 10:00 UTC**. The API snapshot records **settled at 10:02** for the same synthetic payment. AXI cites both observations and identifies the missing delivery receipt. Two timestamps alone cannot establish a provider fault.
 
-## Local environment
+![AXI investigation workspace populated by real workflow runs](docs/images/overview.png)
 
-Use Docker Engine with Compose v2. Select a private development machine. The first build downloads pinned base images and Python packages. Compose generates fresh credentials in named volumes. The API binds to loopback. A GPU and paid provider credentials are unnecessary.
+## Quick start
 
-```sh
-docker compose up --build -d
-docker compose ps
-curl --fail http://127.0.0.1:8000/health/ready
-docker compose run --rm migrate python -m apps.api.axi.admin --tenant "Synthetic Lab" --login engineer --role operator
-```
-
-The provisioning command prompts for a password (12–256 characters) and prints the tenant UUID. Each invocation creates a new login. The ownership credential is mounted only in trusted administration and bootstrap services. Retain the Postgres and credential volumes together. Use `docker compose down` to stop the environment while keeping the data.
-
-Open the [local Swagger UI](http://127.0.0.1:8000/docs). The API also serves `/openapi.json`. For an authenticated walkthrough, run the example from the repository root with Python 3.12 and uv:
+Use Docker Engine with Compose v2. The first build downloads the runtime, packages and two checksum-verified embedding assets. All example data is synthetic. Default planning runs locally without a cloud account.
 
 ```sh
-uv sync --locked
-uv run --locked python scripts/submit_example.py
+docker compose up -d --build --wait
+docker compose run --rm migrate python -m scripts.demo_accounts
 ```
 
-Enter the UUID and login printed/chosen above. The script prompts for a password, submits the included synthetic objective, repeats it with the same key, reads the worker event and revokes the session. An intake stays in CREATED until the orchestration layer is implemented. The event `intake.prepared` means the checks are ready for an investigator.
+Open **http://localhost:3000** and sign in with the operator credentials printed on your terminal. Choose **New workflow** and enter “Compare the callback and API snapshot for DEMO-42.” Open the evidence report and follow its source references. For reviewed delivery, enable the approval option at creation, then sign in separately as the approver. Swagger runs at **http://localhost:8000/docs**. Stop the stack with `docker compose down` to preserve the workspace.
 
-## HTTP contract
+**Acceptance status.** The API, worker, browser flows, retrieval, interrupted review and local Ollama planner have run on Linux. Compose configuration and Helm manifests have been validated. Container startup, a live Kubernetes rollout, NVIDIA NIM service access and Apple Silicon acceleration remain independent acceptance gates. See the [verification record](docs/verification.md).
 
-| Method and path | Input and result |
+## Inside the workbench
+
+| Investigation | Evidence | Outcome |
+|---|---|---|
+| Payment status discrepancy | Synthetic callback, later API snapshot and versioned contract | Cited observations and the delivery-order question |
+| Documentation research | Tenant-scoped TXT, Markdown or JSONL passages | Current document version, excerpt and stable source ID |
+| Incident analysis | Timeout configuration, latency sample and runbook | Timeline, missing causal evidence and optional reviewed delivery |
+
+![Completed investigation and cited evidence](docs/images/execution.png)
+
+The LangGraph worker coordinates structured planning, policy checks, parallel document and API reads, report assembly and validation. PostgreSQL records the run, events, checkpoints and review decision. Redis supports login throttling and worker heartbeats. The browser reads the same authenticated API as a script. A deterministic planner provides the reproducible baseline. Ollama can replace the planner locally. OpenAI Responses, Anthropic and NVIDIA NIM have separate wire adapters and offline contract coverage.
+
+## Explore
+
+| Need | Entry point |
 |---|---|
-| GET /health/live, /health/ready | Process liveness, then expected schema revision, installed vector extension and Redis PING. Unavailable dependencies yield 503. |
-| POST /v1/auth/login | JSON login/password and X-AXI-Client: 1. Returns an HttpOnly session cookie and a CSRF token. |
-| POST /v1/auth/logout | Session cookie and X-CSRF-Token. Revokes the stored session. Returns 204. |
-| POST /v1/tenants/{tenant_id}/runs | Session, CSRF, Idempotency-Key and JSON objective with optional provider=demo. First response 202. Identical replay 200. Changed payload 409. |
-| GET /v1/tenants/{tenant_id}/runs/{id} | Run owner or tenant admin receives the durable state. Other users receive 404 for private runs. |
-| GET /v1/tenants/{tenant_id}/runs/{id}/events | Same visibility. Cursor **after** is exclusive. **limit** accepts 1–100 and defaults to 50. Events are ordered by sequence. |
+| Run, operate or reproduce | [Quick start](docs/quick-start.md) · [Verification](docs/verification.md) · [Deployment and hardware](docs/deployment.md) |
+| Understand the implementation | [Architecture](ARCHITECTURE.md) · [Decision records](docs/adr/README.md) · [Security](SECURITY.md) |
+| Use the API | [API guide](docs/api.md) · [OpenAPI JSON](docs/openapi.json) · [Example requests](examples) |
+| Check the numbers | [Paired benchmark](benchmarks/README.md) · [Raw observations](benchmarks/measured-v1.json) |
+| Contribute or publish | [Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [Publication guide](docs/release/github-publication.md) |
 
-Errors include an error code and request ID. User input, headers and query strings are excluded from the application access log. Create keys are scoped to tenant and user.
-
-## Development and independent verification
-
-```sh
-uv sync --locked
-uv run --locked ruff check .
-uv run --locked ruff format --check .
-uv run --locked mypy
-uv run --locked pytest -q tests/test_providers.py
-docker compose config --quiet
-bash scripts/docker-smoke.sh
-```
-
-The Docker smoke script builds the runtime and quality images, starts API and worker in a unique project, runs the full test suite and sends a real HTTP request sequence. It removes only that disposable project and its volumes. The database integration suite creates unique databases, exercises migrations with an owner, and uses the restricted application role for API calls.
-
-**Native alternative on Linux.** Install PostgreSQL 16 including pgvector and Redis 8, then run the following commands as an unprivileged user. Supply absolute paths to your actual binaries. The script creates a disposable password-protected cluster, sends TCP requests and verifies event identity after a PostgreSQL restart.
-
-```sh
-uv sync --locked
-PG_BIN="$(pg_config --bindir)" REDIS_BIN="$(command -v redis-server)" bash scripts/native-check.sh
-```
-
-**Frontend scaffold.** From `apps/web`, use Node 24 and run `npm ci`, `npm run build`, `npm run typecheck` and `npm run dev`. The local landing page links to Swagger on the default API port. The live dashboard is scoped to phase 5.
-
-## Configuration and source
-
-`.env.example` shows Compose overrides. Containers load their database and Redis credentials from read-only volumes. Native runs can supply AXI_DATABASE_URL (postgresql+psycopg) and AXI_REDIS_URL. AXI_COOKIE_SECURE is false for local HTTP. Production-mode configuration requires secure cookies. TLS termination, external identity, network policy and production operations need a separate deployment review.
-
-See [architecture](ARCHITECTURE.md), [decision records](docs/adr/README.md), [security boundaries](SECURITY.md), [verification](docs/verification.md), [roadmap](ROADMAP.md) and [changes](CHANGELOG.md). Original AXI code is distributed under [Apache-2.0](LICENSE). Dependency licenses and model terms remain with their respective authors.
+Original project code is distributed under [Apache-2.0](LICENSE). Third-party packages, service images and optional model weights retain their own terms. See [third-party notices](docs/compliance/README.md).
