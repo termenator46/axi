@@ -6,6 +6,8 @@ import logging
 import socket
 
 from redis.asyncio import Redis
+from redis.exceptions import ConnectionError as RedisConnectionError
+from redis.exceptions import TimeoutError as RedisTimeoutError
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -56,20 +58,55 @@ async def main() -> None:
     start_http_server(9101)
     settings = Settings()
     factory = sessions_for(settings)
-    cache = Redis.from_url(settings.cache(), socket_timeout=2, socket_connect_timeout=2)
+    cache = Redis.from_url(
+        settings.cache(),
+        socket_timeout=2,
+        socket_connect_timeout=2,
+    )
+    logger = logging.getLogger("axi.worker")
+    heartbeat_key = "axi:worker:heartbeat:" + socket.gethostname()
 
     async def heartbeat() -> None:
+        failures = 0
+        max_failures = 5
+
         while True:
-            await cache.set("axi:worker:heartbeat:" + socket.gethostname(), "ready", ex=60)
+            try:
+                await cache.set(heartbeat_key, "ready", ex=60)
+
+                if failures:
+                    logger.info(json.dumps({"event": "heartbeat.recovered"}))
+
+                failures = 0
+
+            except (RedisConnectionError, RedisTimeoutError) as exc:
+                failures += 1
+
+                logger.warning(
+                    json.dumps(
+                        {
+                            "event": "heartbeat.connection_failed",
+                            "attempt": failures,
+                            "max_attempts": max_failures,
+                            "error_type": type(exc).__name__,
+                        }
+                    )
+                )
+
+                if failures >= max_failures:
+                    logger.error(json.dumps({"event": "heartbeat.retry_exhausted"}))
+                    raise
+
+                await asyncio.sleep(min(2 ** (failures - 1), 8))
+                continue
+
             await asyncio.sleep(15)
 
     async def poll() -> None:
         while True:
             count = await prepare_batch(factory)
             if count:
-                logging.getLogger("axi.worker").info(
-                    json.dumps({"event": "batch.processed", "count": count})
-                )
+                logger.info(json.dumps({"event": "batch.processed", "count": count}))
             await asyncio.sleep(settings.worker_poll_seconds)
 
     try:
