@@ -1,4 +1,5 @@
 """Claim durable investigation jobs and advance their checkpointed graphs."""
+
 import asyncio
 import json
 import logging
