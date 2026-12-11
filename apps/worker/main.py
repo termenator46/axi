@@ -74,9 +74,7 @@ async def main() -> None:
                 await cache.set(heartbeat_key, "ready", ex=60)
 
                 if failures:
-                    logger.info(
-                        json.dumps({"event": "heartbeat.recovered"})
-                    )
+                    logger.info(json.dumps({"event": "heartbeat.recovered"}))
 
                 failures = 0
 
@@ -95,9 +93,7 @@ async def main() -> None:
                 )
 
                 if failures >= max_failures:
-                    logger.error(
-                        json.dumps({"event": "heartbeat.retry_exhausted"})
-                    )
+                    logger.error(json.dumps({"event": "heartbeat.retry_exhausted"}))
                     raise
 
                 await asyncio.sleep(min(2 ** (failures - 1), 8))
@@ -109,9 +105,7 @@ async def main() -> None:
         while True:
             count = await prepare_batch(factory)
             if count:
-                logger.info(
-                    json.dumps({"event": "batch.processed", "count": count})
-                )
+                logger.info(json.dumps({"event": "batch.processed", "count": count}))
             await asyncio.sleep(settings.worker_poll_seconds)
 
     try:
