@@ -1,0 +1,4 @@
+:root { color-scheme: light; font: 18px/1.6 system-ui, sans-serif; color: #183b3b; background: #f3f5ef; }
+body { margin: 0; } main { max-width: 42rem; margin: 12vh auto; padding: 3rem 1.6rem; border-top: 3px solid #0a6862; }
+.brand { color: #326452; font-weight: 650; } h1 { font-size: clamp(2.1rem, 6vw, 4.5rem); line-height: 1.08; letter-spacing: -.055em; }
+a { display: inline-block; margin-top: 1rem; color: #075b4e; text-underline-offset: .25rem; }

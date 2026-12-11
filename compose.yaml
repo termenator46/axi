@@ -1,0 +1,94 @@
+name: axi
+x-runtime: &runtime
+  build: {context: ., dockerfile: infrastructure/docker/Dockerfile}
+  image: axi-foundation:local
+  environment:
+    AXI_ENVIRONMENT: ${AXI_ENVIRONMENT:-local}
+    AXI_COOKIE_SECURE: ${AXI_COOKIE_SECURE:-false}
+    AXI_SESSION_SECONDS: ${AXI_SESSION_SECONDS:-3600}
+  volumes:
+    - app-secret:/run/axi/axi_app:ro
+    - redis-secret:/run/axi/redis_password:ro
+  depends_on:
+    migrate: {condition: service_completed_successfully}
+    redis: {condition: service_healthy}
+  restart: on-failure
+services:
+  credentials:
+    image: python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+    command: ["python","/init.py"]
+    volumes:
+      - ./infrastructure/docker/secrets.py:/init.py:ro
+      - owner-secret:/run/axi/axi_owner
+      - app-secret:/run/axi/axi_app
+      - redis-secret:/run/axi/redis_password
+  postgres:
+    image: pgvector/pgvector:0.8.2-pg16-trixie@sha256:fce8fb583b92ef8af5150b373a96415d46a8cd38ba09b38efeea17c8b4c7d782
+    environment:
+      POSTGRES_DB: axi
+      POSTGRES_USER: axi_owner
+      POSTGRES_PASSWORD_FILE: /run/axi/axi_owner/value
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - owner-secret:/run/axi/axi_owner:ro
+      - app-secret:/run/axi/axi_app:ro
+      - ./infrastructure/docker/01-init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+    depends_on: {credentials: {condition: service_completed_successfully}}
+    healthcheck:
+      test: ["CMD","pg_isready","-h","127.0.0.1","-U","axi_owner","-d","axi"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:8.2-alpine@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+    entrypoint: ["/bin/sh","-ec"]
+    command: ['umask 077; echo "requirepass $$(cat /run/axi/redis_password/value)" > /tmp/axi-redis.conf; exec docker-entrypoint.sh redis-server /tmp/axi-redis.conf --appendonly yes']
+    user: redis
+    volumes:
+      - redis-data:/data
+      - redis-secret:/run/axi/redis_password:ro
+    depends_on: {credentials: {condition: service_completed_successfully}}
+    healthcheck:
+      test: ["CMD-SHELL","REDISCLI_AUTH=$$(cat /run/axi/redis_password/value) redis-cli ping | grep -qx PONG"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  migrate:
+    <<: *runtime
+    restart: "no"
+    command: ["alembic","upgrade","head"]
+    volumes: [owner-secret:/run/axi/axi_owner:ro]
+    depends_on: {postgres: {condition: service_healthy}}
+  api:
+    <<: *runtime
+    ports: ["127.0.0.1:${AXI_API_PORT:-8000}:8000"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready',timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  worker:
+    <<: *runtime
+    command: ["python","-m","apps.worker.main"]
+    healthcheck:
+      test: ["CMD","python","-c","from redis import Redis; from apps.api.axi.config import Settings; assert Redis.from_url(Settings().cache()).get('axi:worker:heartbeat')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  quality:
+    <<: *runtime
+    image: axi-quality:local
+    profiles: [quality]
+    build: {context: ., dockerfile: infrastructure/docker/Dockerfile, target: quality}
+    restart: "no"
+    command: ["pytest","-q"]
+    volumes:
+      - app-secret:/run/axi/axi_app:ro
+      - owner-secret:/run/axi/axi_owner:ro
+      - redis-secret:/run/axi/redis_password:ro
+volumes:
+  owner-secret:
+  app-secret:
+  redis-secret:
+  pg-data:
+  redis-data:
