@@ -58,6 +58,18 @@ api_pid=$!
 AXI_FIXTURE_ORIGIN="http://127.0.0.1:$api_port" python -m apps.worker.main >"$scratch/worker.log" 2>&1 &
 worker_pid=$!
 AXI_SMOKE_BASE="http://127.0.0.1:$api_port" AXI_DATABASE_URL="$AXI_TEST_OWNER_URL" python -m scripts.http_smoke
+if [[ -n "${AXI_LIVE_OUTPUT:-}" ]]; then
+    AXI_SMOKE_BASE="http://127.0.0.1:$api_port" AXI_DATABASE_URL="$AXI_TEST_OWNER_URL" python -m scripts.live_validation
+fi
+python - <<'PYTHON'
+import os
+import socket
+from redis import Redis
+with Redis.from_url(os.environ["AXI_REDIS_URL"]) as client:
+    key = "axi:worker:heartbeat:" + socket.gethostname()
+    assert client.get(key) == b"ready" and 0 < client.ttl(key) <= 60
+    print("Redis heartbeat verified: worker ready with a live expiry.")
+PYTHON
 probe=()
 if [[ -n "${AXI_BENCHMARK_OUTPUT:-}" ]]; then probe+=(--benchmark "$AXI_BENCHMARK_OUTPUT"); fi
 if [[ "${AXI_BROWSER_TEST:-0}" == 1 ]]; then probe+=(--browser); fi

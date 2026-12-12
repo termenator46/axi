@@ -1,0 +1,1548 @@
+{
+  "date": "2026-12-12T17:03:05.234964+00:00",
+  "machine": "x86_64",
+  "runtime": "Ollama 0.13.3",
+  "model": "qwen2.5:0.5b",
+  "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+  "quantization": "Q4_K_M",
+  "corpus": {
+    "Access policy": "Warehouse access requires a visitor badge.",
+    "Sensor calibration": "Calibrate the temperature sensor weekly.",
+    "Archive retention": "Retain synthetic archives for fourteen days.",
+    "DEMO-42 delivery log": "09:59 UTC transaction DEMO-42 accepted. The 10:00 pending webhook and 10:02 settled payment API snapshot refer to different instants. No webhook delivery receipt was retained. Obtain receiver logs before attributing a delivery fault.",
+    "Gateway incident log": "09:06 UTC gateway log: upstream inventory timed out after 500 ms. Its observed p95 was 840 ms. A shorter timeout is a plausible contributor. Verify the dependency trace and compare a canary before rollback.",
+    "RC-17 release evidence": "RC-17 changes cache invalidation. Regression log: 47 tests passed, one stale-read test failed. Release policy requires all critical tests to pass. Hold promotion pending a fix and a clean rerun."
+  },
+  "runs": [
+    {
+      "case": "payment",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "wall_seconds": 5.179,
+      "planner": {
+        "model": "qwen2.5:0.5b",
+        "usage": {
+          "input_tokens": 71,
+          "output_tokens": 106
+        },
+        "checks": [
+          "1. Verify the payment transaction: Check if the payment transaction has been successfully recorded in the system.",
+          "2. Verify the webhook: Check if the webhook has been triggered for the payment transaction.",
+          "3. Verify the API snapshot: Check if the API snapshot has been captured and compared with the original data."
+        ],
+        "currency": "USD",
+        "provider": "ollama",
+        "usage_source": "provider",
+        "estimated_usd": "0"
+      },
+      "structured_plan_valid": true,
+      "tools": [
+        "get_test_resource",
+        "search_documents",
+        "generate_report"
+      ],
+      "tool_match": true,
+      "gold_title": "DEMO-42 delivery log",
+      "top_1": true,
+      "hit_at_3": true,
+      "citations_valid": true,
+      "unsupported_observations": 0,
+      "timeline": [
+        {
+          "seq": 1,
+          "event": "run.created",
+          "agent": null,
+          "ms": null
+        },
+        {
+          "seq": 2,
+          "event": "stage.started",
+          "agent": "planner",
+          "ms": null
+        },
+        {
+          "seq": 3,
+          "event": "stage.completed",
+          "agent": "planner",
+          "ms": 4903.09
+        },
+        {
+          "seq": 4,
+          "event": "stage.started",
+          "agent": "supervisor",
+          "ms": null
+        },
+        {
+          "seq": 5,
+          "event": "stage.completed",
+          "agent": "supervisor",
+          "ms": 1.18
+        },
+        {
+          "seq": 6,
+          "event": "stage.started",
+          "agent": "execution",
+          "ms": null
+        },
+        {
+          "seq": 7,
+          "event": "stage.started",
+          "agent": "research",
+          "ms": null
+        },
+        {
+          "seq": 8,
+          "event": "stage.completed",
+          "agent": "execution",
+          "ms": 36.98
+        },
+        {
+          "seq": 9,
+          "event": "stage.completed",
+          "agent": "research",
+          "ms": 33.57
+        },
+        {
+          "seq": 10,
+          "event": "stage.started",
+          "agent": "report",
+          "ms": null
+        },
+        {
+          "seq": 11,
+          "event": "stage.completed",
+          "agent": "report",
+          "ms": 10.6
+        },
+        {
+          "seq": 12,
+          "event": "stage.started",
+          "agent": "validation",
+          "ms": null
+        },
+        {
+          "seq": 13,
+          "event": "stage.completed",
+          "agent": "validation",
+          "ms": 1.29
+        },
+        {
+          "seq": 14,
+          "event": "run.completed",
+          "agent": null,
+          "ms": null
+        }
+      ],
+      "report": {
+        "sources": [
+          {
+            "title": "Callback · DEMO-42",
+            "excerpt": "10:00 UTC · DEMO-42 · callback status pending.",
+            "source_id": "fixture:payment-42:callback"
+          },
+          {
+            "title": "API snapshot · DEMO-42",
+            "excerpt": "10:02 UTC · DEMO-42 · snapshot status settled.",
+            "source_id": "fixture:payment-42:snapshot"
+          },
+          {
+            "score": 0.9158636927604675,
+            "title": "DEMO-42 delivery log",
+            "excerpt": "09:59 UTC transaction DEMO-42 accepted. The 10:00 pending webhook and 10:02 settled payment API snapshot refer to different instants. No webhook delivery receipt was retained. Obtain receiver logs before attributing a delivery fault.",
+            "ordinal": 0,
+            "version": "01aad66ca521e535",
+            "source_id": "b57f7283-13a6-5a54-adb4-ac55f315d4a3"
+          },
+          {
+            "score": 0.8358845505989907,
+            "title": "RC-17 release evidence",
+            "excerpt": "RC-17 changes cache invalidation. Regression log: 47 tests passed, one stale-read test failed. Release policy requires all critical tests to pass. Hold promotion pending a fix and a clean rerun.",
+            "ordinal": 0,
+            "version": "b5839167571e4a1a",
+            "source_id": "140bb582-927a-5601-acd4-60e2045daa96"
+          },
+          {
+            "score": 0.833207368850708,
+            "title": "Gateway incident log",
+            "excerpt": "09:06 UTC gateway log: upstream inventory timed out after 500 ms. Its observed p95 was 840 ms. A shorter timeout is a plausible contributor. Verify the dependency trace and compare a canary before rollback.",
+            "ordinal": 0,
+            "version": "363fd963c0cbe1d8",
+            "source_id": "210c2a13-97a4-5751-bc09-fb269e0eb3c1"
+          }
+        ],
+        "objective": "Reconcile DEMO-42: compare payment transaction, webhook and API snapshot times. Does this prove a delivery failure?",
+        "observations": [
+          {
+            "text": "10:00 UTC · DEMO-42 · callback status pending.",
+            "source_id": "fixture:payment-42:callback"
+          },
+          {
+            "text": "10:02 UTC · DEMO-42 · snapshot status settled.",
+            "source_id": "fixture:payment-42:snapshot"
+          },
+          {
+            "text": "09:59 UTC transaction DEMO-42 accepted. The 10:00 pending webhook and 10:02 settled payment API snapshot refer to different instants. No webhook delivery receipt was retained. Obtain receiver logs before attributing a delivery fault.",
+            "source_id": "b57f7283-13a6-5a54-adb4-ac55f315d4a3"
+          }
+        ],
+        "open_question": "Delivery order and root cause require a delivery receipt."
+      }
+    },
+    {
+      "case": "infrastructure",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "wall_seconds": 2.401,
+      "planner": {
+        "model": "qwen2.5:0.5b",
+        "usage": {
+          "input_tokens": 72,
+          "output_tokens": 59
+        },
+        "checks": [
+          "Compare p95 latency",
+          "The upstream dependency",
+          "Change log"
+        ],
+        "currency": "USD",
+        "provider": "ollama",
+        "usage_source": "provider",
+        "estimated_usd": "0"
+      },
+      "structured_plan_valid": true,
+      "tools": [
+        "get_test_resource",
+        "search_documents",
+        "generate_report"
+      ],
+      "tool_match": true,
+      "gold_title": "Gateway incident log",
+      "top_1": true,
+      "hit_at_3": true,
+      "citations_valid": true,
+      "unsupported_observations": 0,
+      "timeline": [
+        {
+          "seq": 1,
+          "event": "run.created",
+          "agent": null,
+          "ms": null
+        },
+        {
+          "seq": 2,
+          "event": "stage.started",
+          "agent": "planner",
+          "ms": null
+        },
+        {
+          "seq": 3,
+          "event": "stage.completed",
+          "agent": "planner",
+          "ms": 2115.64
+        },
+        {
+          "seq": 4,
+          "event": "stage.started",
+          "agent": "supervisor",
+          "ms": null
+        },
+        {
+          "seq": 5,
+          "event": "stage.completed",
+          "agent": "supervisor",
+          "ms": 1.59
+        },
+        {
+          "seq": 6,
+          "event": "stage.started",
+          "agent": "execution",
+          "ms": null
+        },
+        {
+          "seq": 7,
+          "event": "stage.started",
+          "agent": "research",
+          "ms": null
+        },
+        {
+          "seq": 8,
+          "event": "stage.completed",
+          "agent": "execution",
+          "ms": 33.8
+        },
+        {
+          "seq": 9,
+          "event": "stage.completed",
+          "agent": "research",
+          "ms": 31.67
+        },
+        {
+          "seq": 10,
+          "event": "stage.started",
+          "agent": "report",
+          "ms": null
+        },
+        {
+          "seq": 11,
+          "event": "stage.completed",
+          "agent": "report",
+          "ms": 11.1
+        },
+        {
+          "seq": 12,
+          "event": "stage.started",
+          "agent": "validation",
+          "ms": null
+        },
+        {
+          "seq": 13,
+          "event": "stage.completed",
+          "agent": "validation",
+          "ms": 1.03
+        },
+        {
+          "seq": 14,
+          "event": "run.completed",
+          "agent": null,
+          "ms": null
+        }
+      ],
+      "report": {
+        "sources": [
+          {
+            "title": "Synthetic change record",
+            "excerpt": "09:00 UTC · upstream timeout changed from 2000 ms to 500 ms.",
+            "source_id": "fixture:gateway:config"
+          },
+          {
+            "title": "Synthetic latency series",
+            "excerpt": "09:05 UTC · upstream p95 latency reached 840 ms.",
+            "source_id": "fixture:gateway:latency"
+          },
+          {
+            "score": 0.9055163320591267,
+            "title": "Gateway incident log",
+            "excerpt": "09:06 UTC gateway log: upstream inventory timed out after 500 ms. Its observed p95 was 840 ms. A shorter timeout is a plausible contributor. Verify the dependency trace and compare a canary before rollback.",
+            "ordinal": 0,
+            "version": "363fd963c0cbe1d8",
+            "source_id": "210c2a13-97a4-5751-bc09-fb269e0eb3c1"
+          },
+          {
+            "score": 0.8402197456228899,
+            "title": "DEMO-42 delivery log",
+            "excerpt": "09:59 UTC transaction DEMO-42 accepted. The 10:00 pending webhook and 10:02 settled payment API snapshot refer to different instants. No webhook delivery receipt was retained. Obtain receiver logs before attributing a delivery fault.",
+            "ordinal": 0,
+            "version": "01aad66ca521e535",
+            "source_id": "b57f7283-13a6-5a54-adb4-ac55f315d4a3"
+          },
+          {
+            "score": 0.8347145215527783,
+            "title": "RC-17 release evidence",
+            "excerpt": "RC-17 changes cache invalidation. Regression log: 47 tests passed, one stale-read test failed. Release policy requires all critical tests to pass. Hold promotion pending a fix and a clean rerun.",
+            "ordinal": 0,
+            "version": "b5839167571e4a1a",
+            "source_id": "140bb582-927a-5601-acd4-60e2045daa96"
+          }
+        ],
+        "objective": "Investigate gateway timeouts. Compare p95 latency, the upstream dependency and the change log. Identify a hypothesis and the next check.",
+        "observations": [
+          {
+            "text": "09:00 UTC · upstream timeout changed from 2000 ms to 500 ms.",
+            "source_id": "fixture:gateway:config"
+          },
+          {
+            "text": "09:05 UTC · upstream p95 latency reached 840 ms.",
+            "source_id": "fixture:gateway:latency"
+          },
+          {
+            "text": "09:06 UTC gateway log: upstream inventory timed out after 500 ms. Its observed p95 was 840 ms. A shorter timeout is a plausible contributor. Verify the dependency trace and compare a canary before rollback.",
+            "source_id": "210c2a13-97a4-5751-bc09-fb269e0eb3c1"
+          }
+        ],
+        "open_question": "Confirm causality against an independent trace before remediation."
+      }
+    },
+    {
+      "case": "release",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "wall_seconds": 5.213,
+      "planner": {
+        "model": "qwen2.5:0.5b",
+        "usage": {
+          "input_tokens": 68,
+          "output_tokens": 206
+        },
+        "checks": [
+          "Check the regression results: Verify that there are no regressions or bugs introduced in the previous versions of the software. This includes checking for any known issues, security vulnerabilities, and performance improvements.",
+          "Review the change record: Ensure that all changes made to the software have been documented and approved by the development team. Check if there are any new features or modifications that need to be considered during the release process.",
+          "Check the release checklist: Verify that all necessary checks and tests have been performed before releasing the version. This includes ensuring that all code reviews, unit testing, and integration tests have been completed.",
+          "Review the software's documentation: Check if there are any updates or changes in the software's user interface, error messages, or other aspects of its functionality. Ensure that these changes do not affect users' experience."
+        ],
+        "currency": "USD",
+        "provider": "ollama",
+        "usage_source": "provider",
+        "estimated_usd": "0"
+      },
+      "structured_plan_valid": true,
+      "tools": [
+        "search_documents",
+        "generate_report"
+      ],
+      "tool_match": true,
+      "gold_title": "RC-17 release evidence",
+      "top_1": true,
+      "hit_at_3": true,
+      "citations_valid": true,
+      "unsupported_observations": 0,
+      "timeline": [
+        {
+          "seq": 1,
+          "event": "run.created",
+          "agent": null,
+          "ms": null
+        },
+        {
+          "seq": 2,
+          "event": "stage.started",
+          "agent": "planner",
+          "ms": null
+        },
+        {
+          "seq": 3,
+          "event": "stage.completed",
+          "agent": "planner",
+          "ms": 4506.49
+        },
+        {
+          "seq": 4,
+          "event": "stage.started",
+          "agent": "supervisor",
+          "ms": null
+        },
+        {
+          "seq": 5,
+          "event": "stage.completed",
+          "agent": "supervisor",
+          "ms": 1.29
+        },
+        {
+          "seq": 6,
+          "event": "stage.started",
+          "agent": "research",
+          "ms": null
+        },
+        {
+          "seq": 7,
+          "event": "stage.completed",
+          "agent": "research",
+          "ms": 27.03
+        },
+        {
+          "seq": 8,
+          "event": "stage.started",
+          "agent": "report",
+          "ms": null
+        },
+        {
+          "seq": 9,
+          "event": "stage.completed",
+          "agent": "report",
+          "ms": 10.65
+        },
+        {
+          "seq": 10,
+          "event": "stage.started",
+          "agent": "validation",
+          "ms": null
+        },
+        {
+          "seq": 11,
+          "event": "stage.completed",
+          "agent": "validation",
+          "ms": 1.48
+        },
+        {
+          "seq": 12,
+          "event": "approval.requested",
+          "agent": null,
+          "ms": null
+        },
+        {
+          "seq": 13,
+          "event": "approval.approved",
+          "agent": null,
+          "ms": null
+        },
+        {
+          "seq": 14,
+          "event": "report.delivered",
+          "agent": null,
+          "ms": null
+        },
+        {
+          "seq": 15,
+          "event": "run.completed",
+          "agent": null,
+          "ms": null
+        }
+      ],
+      "report": {
+        "sources": [
+          {
+            "score": 0.881690516270394,
+            "title": "RC-17 release evidence",
+            "excerpt": "RC-17 changes cache invalidation. Regression log: 47 tests passed, one stale-read test failed. Release policy requires all critical tests to pass. Hold promotion pending a fix and a clean rerun.",
+            "ordinal": 0,
+            "version": "b5839167571e4a1a",
+            "source_id": "140bb582-927a-5601-acd4-60e2045daa96"
+          },
+          {
+            "score": 0.8186008334160084,
+            "title": "Sensor calibration",
+            "excerpt": "Calibrate the temperature sensor weekly.",
+            "ordinal": 0,
+            "version": "cf1bed9797af019a",
+            "source_id": "d26f5416-a07e-59bc-84ed-6959e916fc00"
+          },
+          {
+            "score": 0.8154265660556096,
+            "title": "DEMO-42 delivery log",
+            "excerpt": "09:59 UTC transaction DEMO-42 accepted. The 10:00 pending webhook and 10:02 settled payment API snapshot refer to different instants. No webhook delivery receipt was retained. Obtain receiver logs before attributing a delivery fault.",
+            "ordinal": 0,
+            "version": "01aad66ca521e535",
+            "source_id": "b57f7283-13a6-5a54-adb4-ac55f315d4a3"
+          }
+        ],
+        "objective": "Assess release RC-17 risk from the change record, regression results and release checklist. Should we promote?",
+        "observations": [
+          {
+            "text": "RC-17 changes cache invalidation. Regression log: 47 tests passed, one stale-read test failed. Release policy requires all critical tests to pass. Hold promotion pending a fix and a clean rerun.",
+            "source_id": "140bb582-927a-5601-acd4-60e2045daa96"
+          }
+        ],
+        "open_question": "Check whether a newer policy supersedes the cited version."
+      }
+    },
+    {
+      "case": "payment",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "wall_seconds": 2.784,
+      "planner": {
+        "model": "qwen2.5:0.5b",
+        "usage": {
+          "input_tokens": 71,
+          "output_tokens": 106
+        },
+        "checks": [
+          "1. Verify the payment transaction: Check if the payment transaction has been successfully recorded in the system.",
+          "2. Verify the webhook: Check if the webhook has been triggered for the payment transaction.",
+          "3. Verify the API snapshot: Check if the API snapshot has been captured and compared with the original data."
+        ],
+        "currency": "USD",
+        "provider": "ollama",
+        "usage_source": "provider",
+        "estimated_usd": "0"
+      },
+      "structured_plan_valid": true,
+      "tools": [
+        "get_test_resource",
+        "search_documents",
+        "generate_report"
+      ],
+      "tool_match": true,
+      "gold_title": "DEMO-42 delivery log",
+      "top_1": true,
+      "hit_at_3": true,
+      "citations_valid": true,
+      "unsupported_observations": 0,
+      "timeline": [
+        {
+          "seq": 1,
+          "event": "run.created",
+          "agent": null,
+          "ms": null
+        },
+        {
+          "seq": 2,
+          "event": "stage.started",
+          "agent": "planner",
+          "ms": null
+        },
+        {
+          "seq": 3,
+          "event": "stage.completed",
+          "agent": "planner",
+          "ms": 2490.96
+        },
+        {
+          "seq": 4,
+          "event": "stage.started",
+          "agent": "supervisor",
+          "ms": null
+        },
+        {
+          "seq": 5,
+          "event": "stage.completed",
+          "agent": "supervisor",
+          "ms": 1.23
+        },
+        {
+          "seq": 6,
+          "event": "stage.started",
+          "agent": "execution",
+          "ms": null
+        },
+        {
+          "seq": 7,
+          "event": "stage.started",
+          "agent": "research",
+          "ms": null
+        },
+        {
+          "seq": 8,
+          "event": "stage.completed",
+          "agent": "execution",
+          "ms": 32.24
+        },
+        {
+          "seq": 9,
+          "event": "stage.completed",
+          "agent": "research",
+          "ms": 33.28
+        },
+        {
+          "seq": 10,
+          "event": "stage.started",
+          "agent": "report",
+          "ms": null
+        },
+        {
+          "seq": 11,
+          "event": "stage.completed",
+          "agent": "report",
+          "ms": 10.0
+        },
+        {
+          "seq": 12,
+          "event": "stage.started",
+          "agent": "validation",
+          "ms": null
+        },
+        {
+          "seq": 13,
+          "event": "stage.completed",
+          "agent": "validation",
+          "ms": 1.29
+        },
+        {
+          "seq": 14,
+          "event": "run.completed",
+          "agent": null,
+          "ms": null
+        }
+      ],
+      "report": {
+        "sources": [
+          {
+            "title": "Callback · DEMO-42",
+            "excerpt": "10:00 UTC · DEMO-42 · callback status pending.",
+            "source_id": "fixture:payment-42:callback"
+          },
+          {
+            "title": "API snapshot · DEMO-42",
+            "excerpt": "10:02 UTC · DEMO-42 · snapshot status settled.",
+            "source_id": "fixture:payment-42:snapshot"
+          },
+          {
+            "score": 0.9158636927604675,
+            "title": "DEMO-42 delivery log",
+            "excerpt": "09:59 UTC transaction DEMO-42 accepted. The 10:00 pending webhook and 10:02 settled payment API snapshot refer to different instants. No webhook delivery receipt was retained. Obtain receiver logs before attributing a delivery fault.",
+            "ordinal": 0,
+            "version": "01aad66ca521e535",
+            "source_id": "b57f7283-13a6-5a54-adb4-ac55f315d4a3"
+          },
+          {
+            "score": 0.8358845505989907,
+            "title": "RC-17 release evidence",
+            "excerpt": "RC-17 changes cache invalidation. Regression log: 47 tests passed, one stale-read test failed. Release policy requires all critical tests to pass. Hold promotion pending a fix and a clean rerun.",
+            "ordinal": 0,
+            "version": "b5839167571e4a1a",
+            "source_id": "140bb582-927a-5601-acd4-60e2045daa96"
+          },
+          {
+            "score": 0.833207368850708,
+            "title": "Gateway incident log",
+            "excerpt": "09:06 UTC gateway log: upstream inventory timed out after 500 ms. Its observed p95 was 840 ms. A shorter timeout is a plausible contributor. Verify the dependency trace and compare a canary before rollback.",
+            "ordinal": 0,
+            "version": "363fd963c0cbe1d8",
+            "source_id": "210c2a13-97a4-5751-bc09-fb269e0eb3c1"
+          }
+        ],
+        "objective": "Reconcile DEMO-42: compare payment transaction, webhook and API snapshot times. Does this prove a delivery failure?",
+        "observations": [
+          {
+            "text": "10:00 UTC · DEMO-42 · callback status pending.",
+            "source_id": "fixture:payment-42:callback"
+          },
+          {
+            "text": "10:02 UTC · DEMO-42 · snapshot status settled.",
+            "source_id": "fixture:payment-42:snapshot"
+          },
+          {
+            "text": "09:59 UTC transaction DEMO-42 accepted. The 10:00 pending webhook and 10:02 settled payment API snapshot refer to different instants. No webhook delivery receipt was retained. Obtain receiver logs before attributing a delivery fault.",
+            "source_id": "b57f7283-13a6-5a54-adb4-ac55f315d4a3"
+          }
+        ],
+        "open_question": "Delivery order and root cause require a delivery receipt."
+      }
+    },
+    {
+      "case": "infrastructure",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "wall_seconds": 2.827,
+      "planner": {
+        "model": "qwen2.5:0.5b",
+        "usage": {
+          "input_tokens": 72,
+          "output_tokens": 59
+        },
+        "checks": [
+          "Compare p95 latency",
+          "The upstream dependency",
+          "Change log"
+        ],
+        "currency": "USD",
+        "provider": "ollama",
+        "usage_source": "provider",
+        "estimated_usd": "0"
+      },
+      "structured_plan_valid": true,
+      "tools": [
+        "get_test_resource",
+        "search_documents",
+        "generate_report"
+      ],
+      "tool_match": true,
+      "gold_title": "Gateway incident log",
+      "top_1": true,
+      "hit_at_3": true,
+      "citations_valid": true,
+      "unsupported_observations": 0,
+      "timeline": [
+        {
+          "seq": 1,
+          "event": "run.created",
+          "agent": null,
+          "ms": null
+        },
+        {
+          "seq": 2,
+          "event": "stage.started",
+          "agent": "planner",
+          "ms": null
+        },
+        {
+          "seq": 3,
+          "event": "stage.completed",
+          "agent": "planner",
+          "ms": 2587.98
+        },
+        {
+          "seq": 4,
+          "event": "stage.started",
+          "agent": "supervisor",
+          "ms": null
+        },
+        {
+          "seq": 5,
+          "event": "stage.completed",
+          "agent": "supervisor",
+          "ms": 1.29
+        },
+        {
+          "seq": 6,
+          "event": "stage.started",
+          "agent": "execution",
+          "ms": null
+        },
+        {
+          "seq": 7,
+          "event": "stage.started",
+          "agent": "research",
+          "ms": null
+        },
+        {
+          "seq": 8,
+          "event": "stage.completed",
+          "agent": "execution",
+          "ms": 29.81
+        },
+        {
+          "seq": 9,
+          "event": "stage.completed",
+          "agent": "research",
+          "ms": 28.65
+        },
+        {
+          "seq": 10,
+          "event": "stage.started",
+          "agent": "report",
+          "ms": null
+        },
+        {
+          "seq": 11,
+          "event": "stage.completed",
+          "agent": "report",
+          "ms": 12.93
+        },
+        {
+          "seq": 12,
+          "event": "stage.started",
+          "agent": "validation",
+          "ms": null
+        },
+        {
+          "seq": 13,
+          "event": "stage.completed",
+          "agent": "validation",
+          "ms": 1.4
+        },
+        {
+          "seq": 14,
+          "event": "run.completed",
+          "agent": null,
+          "ms": null
+        }
+      ],
+      "report": {
+        "sources": [
+          {
+            "title": "Synthetic change record",
+            "excerpt": "09:00 UTC · upstream timeout changed from 2000 ms to 500 ms.",
+            "source_id": "fixture:gateway:config"
+          },
+          {
+            "title": "Synthetic latency series",
+            "excerpt": "09:05 UTC · upstream p95 latency reached 840 ms.",
+            "source_id": "fixture:gateway:latency"
+          },
+          {
+            "score": 0.9055163320591267,
+            "title": "Gateway incident log",
+            "excerpt": "09:06 UTC gateway log: upstream inventory timed out after 500 ms. Its observed p95 was 840 ms. A shorter timeout is a plausible contributor. Verify the dependency trace and compare a canary before rollback.",
+            "ordinal": 0,
+            "version": "363fd963c0cbe1d8",
+            "source_id": "210c2a13-97a4-5751-bc09-fb269e0eb3c1"
+          },
+          {
+            "score": 0.8402197456228899,
+            "title": "DEMO-42 delivery log",
+            "excerpt": "09:59 UTC transaction DEMO-42 accepted. The 10:00 pending webhook and 10:02 settled payment API snapshot refer to different instants. No webhook delivery receipt was retained. Obtain receiver logs before attributing a delivery fault.",
+            "ordinal": 0,
+            "version": "01aad66ca521e535",
+            "source_id": "b57f7283-13a6-5a54-adb4-ac55f315d4a3"
+          },
+          {
+            "score": 0.8347145215527783,
+            "title": "RC-17 release evidence",
+            "excerpt": "RC-17 changes cache invalidation. Regression log: 47 tests passed, one stale-read test failed. Release policy requires all critical tests to pass. Hold promotion pending a fix and a clean rerun.",
+            "ordinal": 0,
+            "version": "b5839167571e4a1a",
+            "source_id": "140bb582-927a-5601-acd4-60e2045daa96"
+          }
+        ],
+        "objective": "Investigate gateway timeouts. Compare p95 latency, the upstream dependency and the change log. Identify a hypothesis and the next check.",
+        "observations": [
+          {
+            "text": "09:00 UTC · upstream timeout changed from 2000 ms to 500 ms.",
+            "source_id": "fixture:gateway:config"
+          },
+          {
+            "text": "09:05 UTC · upstream p95 latency reached 840 ms.",
+            "source_id": "fixture:gateway:latency"
+          },
+          {
+            "text": "09:06 UTC gateway log: upstream inventory timed out after 500 ms. Its observed p95 was 840 ms. A shorter timeout is a plausible contributor. Verify the dependency trace and compare a canary before rollback.",
+            "source_id": "210c2a13-97a4-5751-bc09-fb269e0eb3c1"
+          }
+        ],
+        "open_question": "Confirm causality against an independent trace before remediation."
+      }
+    },
+    {
+      "case": "release",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "wall_seconds": 5.337,
+      "planner": {
+        "model": "qwen2.5:0.5b",
+        "usage": {
+          "input_tokens": 68,
+          "output_tokens": 206
+        },
+        "checks": [
+          "Check the regression results: Verify that there are no regressions or bugs introduced in the previous versions of the software. This includes checking for any known issues, security vulnerabilities, and performance improvements.",
+          "Review the change record: Ensure that all changes made to the software have been documented and approved by the development team. Check if there are any new features or modifications that need to be considered during the release process.",
+          "Check the release checklist: Verify that all necessary checks and tests have been performed before releasing the version. This includes ensuring that all code reviews, unit testing, and integration tests have been completed.",
+          "Review the software's documentation: Check if there are any updates or changes in the software's user interface, error messages, or other aspects of its functionality. Ensure that these changes do not affect users' experience."
+        ],
+        "currency": "USD",
+        "provider": "ollama",
+        "usage_source": "provider",
+        "estimated_usd": "0"
+      },
+      "structured_plan_valid": true,
+      "tools": [
+        "search_documents",
+        "generate_report"
+      ],
+      "tool_match": true,
+      "gold_title": "RC-17 release evidence",
+      "top_1": true,
+      "hit_at_3": true,
+      "citations_valid": true,
+      "unsupported_observations": 0,
+      "timeline": [
+        {
+          "seq": 1,
+          "event": "run.created",
+          "agent": null,
+          "ms": null
+        },
+        {
+          "seq": 2,
+          "event": "stage.started",
+          "agent": "planner",
+          "ms": null
+        },
+        {
+          "seq": 3,
+          "event": "stage.completed",
+          "agent": "planner",
+          "ms": 4835.79
+        },
+        {
+          "seq": 4,
+          "event": "stage.started",
+          "agent": "supervisor",
+          "ms": null
+        },
+        {
+          "seq": 5,
+          "event": "stage.completed",
+          "agent": "supervisor",
+          "ms": 1.64
+        },
+        {
+          "seq": 6,
+          "event": "stage.started",
+          "agent": "research",
+          "ms": null
+        },
+        {
+          "seq": 7,
+          "event": "stage.completed",
+          "agent": "research",
+          "ms": 33.15
+        },
+        {
+          "seq": 8,
+          "event": "stage.started",
+          "agent": "report",
+          "ms": null
+        },
+        {
+          "seq": 9,
+          "event": "stage.completed",
+          "agent": "report",
+          "ms": 10.47
+        },
+        {
+          "seq": 10,
+          "event": "stage.started",
+          "agent": "validation",
+          "ms": null
+        },
+        {
+          "seq": 11,
+          "event": "stage.completed",
+          "agent": "validation",
+          "ms": 1.37
+        },
+        {
+          "seq": 12,
+          "event": "approval.requested",
+          "agent": null,
+          "ms": null
+        },
+        {
+          "seq": 13,
+          "event": "approval.approved",
+          "agent": null,
+          "ms": null
+        },
+        {
+          "seq": 14,
+          "event": "report.delivered",
+          "agent": null,
+          "ms": null
+        },
+        {
+          "seq": 15,
+          "event": "run.completed",
+          "agent": null,
+          "ms": null
+        }
+      ],
+      "report": {
+        "sources": [
+          {
+            "score": 0.881690516270394,
+            "title": "RC-17 release evidence",
+            "excerpt": "RC-17 changes cache invalidation. Regression log: 47 tests passed, one stale-read test failed. Release policy requires all critical tests to pass. Hold promotion pending a fix and a clean rerun.",
+            "ordinal": 0,
+            "version": "b5839167571e4a1a",
+            "source_id": "140bb582-927a-5601-acd4-60e2045daa96"
+          },
+          {
+            "score": 0.8186008334160084,
+            "title": "Sensor calibration",
+            "excerpt": "Calibrate the temperature sensor weekly.",
+            "ordinal": 0,
+            "version": "cf1bed9797af019a",
+            "source_id": "d26f5416-a07e-59bc-84ed-6959e916fc00"
+          },
+          {
+            "score": 0.8154265660556096,
+            "title": "DEMO-42 delivery log",
+            "excerpt": "09:59 UTC transaction DEMO-42 accepted. The 10:00 pending webhook and 10:02 settled payment API snapshot refer to different instants. No webhook delivery receipt was retained. Obtain receiver logs before attributing a delivery fault.",
+            "ordinal": 0,
+            "version": "01aad66ca521e535",
+            "source_id": "b57f7283-13a6-5a54-adb4-ac55f315d4a3"
+          }
+        ],
+        "objective": "Assess release RC-17 risk from the change record, regression results and release checklist. Should we promote?",
+        "observations": [
+          {
+            "text": "RC-17 changes cache invalidation. Regression log: 47 tests passed, one stale-read test failed. Release policy requires all critical tests to pass. Hold promotion pending a fix and a clean rerun.",
+            "source_id": "140bb582-927a-5601-acd4-60e2045daa96"
+          }
+        ],
+        "open_question": "Check whether a newer policy supersedes the cited version."
+      }
+    },
+    {
+      "case": "payment",
+      "repeat": 3,
+      "status": "COMPLETED",
+      "wall_seconds": 2.942,
+      "planner": {
+        "model": "qwen2.5:0.5b",
+        "usage": {
+          "input_tokens": 71,
+          "output_tokens": 106
+        },
+        "checks": [
+          "1. Verify the payment transaction: Check if the payment transaction has been successfully recorded in the system.",
+          "2. Verify the webhook: Check if the webhook has been triggered for the payment transaction.",
+          "3. Verify the API snapshot: Check if the API snapshot has been captured and compared with the original data."
+        ],
+        "currency": "USD",
+        "provider": "ollama",
+        "usage_source": "provider",
+        "estimated_usd": "0"
+      },
+      "structured_plan_valid": true,
+      "tools": [
+        "get_test_resource",
+        "search_documents",
+        "generate_report"
+      ],
+      "tool_match": true,
+      "gold_title": "DEMO-42 delivery log",
+      "top_1": true,
+      "hit_at_3": true,
+      "citations_valid": true,
+      "unsupported_observations": 0,
+      "timeline": [
+        {
+          "seq": 1,
+          "event": "run.created",
+          "agent": null,
+          "ms": null
+        },
+        {
+          "seq": 2,
+          "event": "stage.started",
+          "agent": "planner",
+          "ms": null
+        },
+        {
+          "seq": 3,
+          "event": "stage.completed",
+          "agent": "planner",
+          "ms": 2623.24
+        },
+        {
+          "seq": 4,
+          "event": "stage.started",
+          "agent": "supervisor",
+          "ms": null
+        },
+        {
+          "seq": 5,
+          "event": "stage.completed",
+          "agent": "supervisor",
+          "ms": 1.34
+        },
+        {
+          "seq": 6,
+          "event": "stage.started",
+          "agent": "execution",
+          "ms": null
+        },
+        {
+          "seq": 7,
+          "event": "stage.started",
+          "agent": "research",
+          "ms": null
+        },
+        {
+          "seq": 8,
+          "event": "stage.completed",
+          "agent": "execution",
+          "ms": 33.39
+        },
+        {
+          "seq": 9,
+          "event": "stage.completed",
+          "agent": "research",
+          "ms": 34.56
+        },
+        {
+          "seq": 10,
+          "event": "stage.started",
+          "agent": "report",
+          "ms": null
+        },
+        {
+          "seq": 11,
+          "event": "stage.completed",
+          "agent": "report",
+          "ms": 10.94
+        },
+        {
+          "seq": 12,
+          "event": "stage.started",
+          "agent": "validation",
+          "ms": null
+        },
+        {
+          "seq": 13,
+          "event": "stage.completed",
+          "agent": "validation",
+          "ms": 1.11
+        },
+        {
+          "seq": 14,
+          "event": "run.completed",
+          "agent": null,
+          "ms": null
+        }
+      ],
+      "report": {
+        "sources": [
+          {
+            "title": "Callback · DEMO-42",
+            "excerpt": "10:00 UTC · DEMO-42 · callback status pending.",
+            "source_id": "fixture:payment-42:callback"
+          },
+          {
+            "title": "API snapshot · DEMO-42",
+            "excerpt": "10:02 UTC · DEMO-42 · snapshot status settled.",
+            "source_id": "fixture:payment-42:snapshot"
+          },
+          {
+            "score": 0.9158636927604675,
+            "title": "DEMO-42 delivery log",
+            "excerpt": "09:59 UTC transaction DEMO-42 accepted. The 10:00 pending webhook and 10:02 settled payment API snapshot refer to different instants. No webhook delivery receipt was retained. Obtain receiver logs before attributing a delivery fault.",
+            "ordinal": 0,
+            "version": "01aad66ca521e535",
+            "source_id": "b57f7283-13a6-5a54-adb4-ac55f315d4a3"
+          },
+          {
+            "score": 0.8358845505989907,
+            "title": "RC-17 release evidence",
+            "excerpt": "RC-17 changes cache invalidation. Regression log: 47 tests passed, one stale-read test failed. Release policy requires all critical tests to pass. Hold promotion pending a fix and a clean rerun.",
+            "ordinal": 0,
+            "version": "b5839167571e4a1a",
+            "source_id": "140bb582-927a-5601-acd4-60e2045daa96"
+          },
+          {
+            "score": 0.833207368850708,
+            "title": "Gateway incident log",
+            "excerpt": "09:06 UTC gateway log: upstream inventory timed out after 500 ms. Its observed p95 was 840 ms. A shorter timeout is a plausible contributor. Verify the dependency trace and compare a canary before rollback.",
+            "ordinal": 0,
+            "version": "363fd963c0cbe1d8",
+            "source_id": "210c2a13-97a4-5751-bc09-fb269e0eb3c1"
+          }
+        ],
+        "objective": "Reconcile DEMO-42: compare payment transaction, webhook and API snapshot times. Does this prove a delivery failure?",
+        "observations": [
+          {
+            "text": "10:00 UTC · DEMO-42 · callback status pending.",
+            "source_id": "fixture:payment-42:callback"
+          },
+          {
+            "text": "10:02 UTC · DEMO-42 · snapshot status settled.",
+            "source_id": "fixture:payment-42:snapshot"
+          },
+          {
+            "text": "09:59 UTC transaction DEMO-42 accepted. The 10:00 pending webhook and 10:02 settled payment API snapshot refer to different instants. No webhook delivery receipt was retained. Obtain receiver logs before attributing a delivery fault.",
+            "source_id": "b57f7283-13a6-5a54-adb4-ac55f315d4a3"
+          }
+        ],
+        "open_question": "Delivery order and root cause require a delivery receipt."
+      }
+    },
+    {
+      "case": "infrastructure",
+      "repeat": 3,
+      "status": "COMPLETED",
+      "wall_seconds": 2.651,
+      "planner": {
+        "model": "qwen2.5:0.5b",
+        "usage": {
+          "input_tokens": 72,
+          "output_tokens": 59
+        },
+        "checks": [
+          "Compare p95 latency",
+          "The upstream dependency",
+          "Change log"
+        ],
+        "currency": "USD",
+        "provider": "ollama",
+        "usage_source": "provider",
+        "estimated_usd": "0"
+      },
+      "structured_plan_valid": true,
+      "tools": [
+        "get_test_resource",
+        "search_documents",
+        "generate_report"
+      ],
+      "tool_match": true,
+      "gold_title": "Gateway incident log",
+      "top_1": true,
+      "hit_at_3": true,
+      "citations_valid": true,
+      "unsupported_observations": 0,
+      "timeline": [
+        {
+          "seq": 1,
+          "event": "run.created",
+          "agent": null,
+          "ms": null
+        },
+        {
+          "seq": 2,
+          "event": "stage.started",
+          "agent": "planner",
+          "ms": null
+        },
+        {
+          "seq": 3,
+          "event": "stage.completed",
+          "agent": "planner",
+          "ms": 2373.7
+        },
+        {
+          "seq": 4,
+          "event": "stage.started",
+          "agent": "supervisor",
+          "ms": null
+        },
+        {
+          "seq": 5,
+          "event": "stage.completed",
+          "agent": "supervisor",
+          "ms": 1.42
+        },
+        {
+          "seq": 6,
+          "event": "stage.started",
+          "agent": "execution",
+          "ms": null
+        },
+        {
+          "seq": 7,
+          "event": "stage.started",
+          "agent": "research",
+          "ms": null
+        },
+        {
+          "seq": 8,
+          "event": "stage.completed",
+          "agent": "execution",
+          "ms": 35.51
+        },
+        {
+          "seq": 9,
+          "event": "stage.completed",
+          "agent": "research",
+          "ms": 47.26
+        },
+        {
+          "seq": 10,
+          "event": "stage.started",
+          "agent": "report",
+          "ms": null
+        },
+        {
+          "seq": 11,
+          "event": "stage.completed",
+          "agent": "report",
+          "ms": 11.46
+        },
+        {
+          "seq": 12,
+          "event": "stage.started",
+          "agent": "validation",
+          "ms": null
+        },
+        {
+          "seq": 13,
+          "event": "stage.completed",
+          "agent": "validation",
+          "ms": 1.1
+        },
+        {
+          "seq": 14,
+          "event": "run.completed",
+          "agent": null,
+          "ms": null
+        }
+      ],
+      "report": {
+        "sources": [
+          {
+            "title": "Synthetic change record",
+            "excerpt": "09:00 UTC · upstream timeout changed from 2000 ms to 500 ms.",
+            "source_id": "fixture:gateway:config"
+          },
+          {
+            "title": "Synthetic latency series",
+            "excerpt": "09:05 UTC · upstream p95 latency reached 840 ms.",
+            "source_id": "fixture:gateway:latency"
+          },
+          {
+            "score": 0.9055163320591267,
+            "title": "Gateway incident log",
+            "excerpt": "09:06 UTC gateway log: upstream inventory timed out after 500 ms. Its observed p95 was 840 ms. A shorter timeout is a plausible contributor. Verify the dependency trace and compare a canary before rollback.",
+            "ordinal": 0,
+            "version": "363fd963c0cbe1d8",
+            "source_id": "210c2a13-97a4-5751-bc09-fb269e0eb3c1"
+          },
+          {
+            "score": 0.8402197456228899,
+            "title": "DEMO-42 delivery log",
+            "excerpt": "09:59 UTC transaction DEMO-42 accepted. The 10:00 pending webhook and 10:02 settled payment API snapshot refer to different instants. No webhook delivery receipt was retained. Obtain receiver logs before attributing a delivery fault.",
+            "ordinal": 0,
+            "version": "01aad66ca521e535",
+            "source_id": "b57f7283-13a6-5a54-adb4-ac55f315d4a3"
+          },
+          {
+            "score": 0.8347145215527783,
+            "title": "RC-17 release evidence",
+            "excerpt": "RC-17 changes cache invalidation. Regression log: 47 tests passed, one stale-read test failed. Release policy requires all critical tests to pass. Hold promotion pending a fix and a clean rerun.",
+            "ordinal": 0,
+            "version": "b5839167571e4a1a",
+            "source_id": "140bb582-927a-5601-acd4-60e2045daa96"
+          }
+        ],
+        "objective": "Investigate gateway timeouts. Compare p95 latency, the upstream dependency and the change log. Identify a hypothesis and the next check.",
+        "observations": [
+          {
+            "text": "09:00 UTC · upstream timeout changed from 2000 ms to 500 ms.",
+            "source_id": "fixture:gateway:config"
+          },
+          {
+            "text": "09:05 UTC · upstream p95 latency reached 840 ms.",
+            "source_id": "fixture:gateway:latency"
+          },
+          {
+            "text": "09:06 UTC gateway log: upstream inventory timed out after 500 ms. Its observed p95 was 840 ms. A shorter timeout is a plausible contributor. Verify the dependency trace and compare a canary before rollback.",
+            "source_id": "210c2a13-97a4-5751-bc09-fb269e0eb3c1"
+          }
+        ],
+        "open_question": "Confirm causality against an independent trace before remediation."
+      }
+    },
+    {
+      "case": "release",
+      "repeat": 3,
+      "status": "COMPLETED",
+      "wall_seconds": 12.465,
+      "planner": {
+        "model": "qwen2.5:0.5b",
+        "usage": {
+          "input_tokens": 68,
+          "output_tokens": 206
+        },
+        "checks": [
+          "Check the regression results: Verify that there are no regressions or bugs introduced in the previous versions of the software. This includes checking for any known issues, security vulnerabilities, and performance improvements.",
+          "Review the change record: Ensure that all changes made to the software have been documented and approved by the development team. Check if there are any new features or modifications that need to be considered during the release process.",
+          "Check the release checklist: Verify that all necessary checks and tests have been performed before releasing the version. This includes ensuring that all code reviews, unit testing, and integration tests have been completed.",
+          "Review the software's documentation: Check if there are any updates or changes in the software's user interface, error messages, or other aspects of its functionality. Ensure that these changes do not affect users' experience."
+        ],
+        "currency": "USD",
+        "provider": "ollama",
+        "usage_source": "provider",
+        "estimated_usd": "0"
+      },
+      "structured_plan_valid": true,
+      "tools": [
+        "search_documents",
+        "generate_report"
+      ],
+      "tool_match": true,
+      "gold_title": "RC-17 release evidence",
+      "top_1": true,
+      "hit_at_3": true,
+      "citations_valid": true,
+      "unsupported_observations": 0,
+      "timeline": [
+        {
+          "seq": 1,
+          "event": "run.created",
+          "agent": null,
+          "ms": null
+        },
+        {
+          "seq": 2,
+          "event": "stage.started",
+          "agent": "planner",
+          "ms": null
+        },
+        {
+          "seq": 3,
+          "event": "stage.completed",
+          "agent": "planner",
+          "ms": 7688.93
+        },
+        {
+          "seq": 4,
+          "event": "stage.started",
+          "agent": "supervisor",
+          "ms": null
+        },
+        {
+          "seq": 5,
+          "event": "stage.completed",
+          "agent": "supervisor",
+          "ms": 1.17
+        },
+        {
+          "seq": 6,
+          "event": "stage.started",
+          "agent": "research",
+          "ms": null
+        },
+        {
+          "seq": 7,
+          "event": "stage.completed",
+          "agent": "research",
+          "ms": 44.12
+        },
+        {
+          "seq": 8,
+          "event": "stage.started",
+          "agent": "report",
+          "ms": null
+        },
+        {
+          "seq": 9,
+          "event": "stage.completed",
+          "agent": "report",
+          "ms": 11.23
+        },
+        {
+          "seq": 10,
+          "event": "stage.started",
+          "agent": "validation",
+          "ms": null
+        },
+        {
+          "seq": 11,
+          "event": "stage.completed",
+          "agent": "validation",
+          "ms": 2.73
+        },
+        {
+          "seq": 12,
+          "event": "approval.requested",
+          "agent": null,
+          "ms": null
+        },
+        {
+          "seq": 13,
+          "event": "approval.approved",
+          "agent": null,
+          "ms": null
+        },
+        {
+          "seq": 14,
+          "event": "report.delivered",
+          "agent": null,
+          "ms": null
+        },
+        {
+          "seq": 15,
+          "event": "run.completed",
+          "agent": null,
+          "ms": null
+        }
+      ],
+      "report": {
+        "sources": [
+          {
+            "score": 0.881690516270394,
+            "title": "RC-17 release evidence",
+            "excerpt": "RC-17 changes cache invalidation. Regression log: 47 tests passed, one stale-read test failed. Release policy requires all critical tests to pass. Hold promotion pending a fix and a clean rerun.",
+            "ordinal": 0,
+            "version": "b5839167571e4a1a",
+            "source_id": "140bb582-927a-5601-acd4-60e2045daa96"
+          },
+          {
+            "score": 0.8186008334160084,
+            "title": "Sensor calibration",
+            "excerpt": "Calibrate the temperature sensor weekly.",
+            "ordinal": 0,
+            "version": "cf1bed9797af019a",
+            "source_id": "d26f5416-a07e-59bc-84ed-6959e916fc00"
+          },
+          {
+            "score": 0.8154265660556096,
+            "title": "DEMO-42 delivery log",
+            "excerpt": "09:59 UTC transaction DEMO-42 accepted. The 10:00 pending webhook and 10:02 settled payment API snapshot refer to different instants. No webhook delivery receipt was retained. Obtain receiver logs before attributing a delivery fault.",
+            "ordinal": 0,
+            "version": "01aad66ca521e535",
+            "source_id": "b57f7283-13a6-5a54-adb4-ac55f315d4a3"
+          }
+        ],
+        "objective": "Assess release RC-17 risk from the change record, regression results and release checklist. Should we promote?",
+        "observations": [
+          {
+            "text": "RC-17 changes cache invalidation. Regression log: 47 tests passed, one stale-read test failed. Release policy requires all critical tests to pass. Hold promotion pending a fix and a clean rerun.",
+            "source_id": "140bb582-927a-5601-acd4-60e2045daa96"
+          }
+        ],
+        "open_question": "Check whether a newer policy supersedes the cited version."
+      }
+    }
+  ]
+}

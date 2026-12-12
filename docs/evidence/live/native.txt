@@ -1,0 +1,11 @@
+67 passed in 12.47s
+HTTP smoke passed: readiness, login, create, replay, worker event, logout.
+Redis heartbeat verified: worker ready with a live expiry.
+Paired benchmark: 30 cases
+Verified local graph planner: {"model": "qwen2.5:0.5b", "usage": {"input_tokens": 57, "output_tokens": 116}, "checks": ["1. Check if the timestamp of the callback is greater than or equal to the timestamp of the status snapshot.", "2. If the condition is met, compare the values of the fields 'status' and 'timestamp' in the callback and the status snapshot.", "3. If the comparison results are not equal, it indicates that there was a change in the status or timestamp between the callback and the status snapshot."], "currency": "USD", "provider": "ollama", "usage_source": "provider", "estimated_usd": "0"}
+  3 passed (4.5s)
+Prometheus exposition verified on running API and worker.
+Restart verification passed: identical run UUIDs, sequence numbers and event types.
+Verified checkpoint recovery after three process restarts and exactly one approved inbox delivery.
+Grafana dashboard: AXI · Runtime · 8 panels. Prometheus returned measured workflow completions. OTLP spans received.
+Remote MCP verified: authentication, discovery, schema change refusal and exact record. 08b9d93b064e7f5066f7bc1185e0fcef50b913db84bf25036077ef5c1c08e172

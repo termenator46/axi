@@ -1,4 +1,10 @@
-# Verification · source release candidate · 2026-12-11
+# Verification
+
+## 2026-12-12 · Local model validation
+
+[Main after PR #12](https://github.com/termenator46/axi/actions/runs/48883408289) passed hosted release checks, including Docker smoke. The [live evidence record](evidence/live/README.md) documents a separate native run with 67 backend and three browser tests, two actual local planners and the remaining container gate for these changes.
+
+## 2026-12-11 · Historical source candidate
 
 | Gate | Observed result |
 |---|---|

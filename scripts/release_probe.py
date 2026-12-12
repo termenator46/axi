@@ -40,13 +40,20 @@ class Probe:
         self.csrf = resp.json()["csrf_token"]
         self.root = "/v1/tenants/" + self.tenant
 
-    def run(self, objective: str, scenario: str, provider: str = "demo", deliver: bool = False):
+    def run(
+        self,
+        objective: str,
+        scenario: str,
+        provider: str = "demo",
+        deliver: bool = False,
+        collection: str = "handbook",
+    ):
         response = self.client.post(
             self.root + "/runs",
             json={
                 "objective": objective,
                 "provider": provider,
-                "options": {"scenario": scenario, "deliver": deliver},
+                "options": {"scenario": scenario, "deliver": deliver, "collection": collection},
             },
             headers={"X-CSRF-Token": self.csrf, "Idempotency-Key": uuid4().hex},
         )
@@ -92,22 +99,24 @@ class Probe:
             self.run(title, scenario)
         self.run("Review incident evidence before delivery", "incident", deliver=True)
 
-    def browser(self):
-        self.seed_browser()
+    def browser(self, capture: Path | None = None):
+        if not capture:
+            self.seed_browser()
         mark = socket.socket()
         mark.bind(("127.0.0.1", 0))
         port = mark.getsockname()[1]
         mark.close()
         origin = f"http://127.0.0.1:{port}"
         env = {
-            **os.environ,
+            **{
+                key: os.environ[key]
+                for key in ("PATH", "HOME", "AXI_CHROMIUM", "AXI_CAPTURE")
+                if key in os.environ
+            },
             "AXI_API_ORIGIN": self.base,
             "NEXT_TELEMETRY_DISABLED": "1",
             "AXI_WEB_ORIGIN": origin,
         }
-        for role, (login, pw) in self.accounts.items():
-            env["AXI_E2E_" + role.upper()] = login
-            env["AXI_E2E_" + role.upper() + "_PASSWORD"] = pw
         static = Path("apps/web/.next/standalone/.next/static")
         shutil.copytree("apps/web/.next/static", static, dirs_exist_ok=True)
         env.update({"HOSTNAME": "127.0.0.1", "PORT": str(port)})
@@ -124,9 +133,14 @@ class Probe:
                 except httpx.TransportError:
                     pass
                 time.sleep(0.25)
-            subprocess.run(
-                ["npx", "--no-install", "playwright", "test"], cwd="apps/web", env=env, check=True
-            )
+            for role, (login, pw) in self.accounts.items():
+                env["AXI_E2E_" + role.upper()] = login
+                env["AXI_E2E_" + role.upper() + "_PASSWORD"] = pw
+            command = ["npx", "--no-install", "playwright", "test"]
+            if capture:
+                env["AXI_CAPTURE_DIR"] = str(capture)
+                command = ["node", "capture.mjs"]
+            subprocess.run(command, cwd="apps/web", env=env, check=True)
         finally:
             server.terminate()
             server.wait(timeout=20)

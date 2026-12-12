@@ -41,3 +41,6 @@ with httpx.Client(base_url="http://127.0.0.1:13001",trust_env=False,timeout=10) 
     assert float(result["data"]["result"][0]["value"][1])>0
     print("Grafana dashboard:",dashboard["title"],"·",len(dashboard["panels"]),"panels. Prometheus returned measured workflow completions. OTLP spans received.")
 PY
+if [[ -n "${AXI_GRAFANA_CAPTURE:-}" ]]; then
+    node apps/web/grafana.mjs
+fi
