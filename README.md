@@ -33,6 +33,8 @@ The models generate structured plans. Server-side policy controls tool selection
 
 ![AXI investigation workspace](docs/images/overview.png)
 
+*Central investigation workspace displaying workflow status, execution history and agent activity.*
+
 The workspace provides investigation management, workflow execution, agent activity, knowledge retrieval, evaluations, audit history and system settings.
 
 ## Quick start
@@ -72,13 +74,23 @@ This preserves the workspace.
 | Documentation research | Tenant-scoped TXT, Markdown or JSONL passages | Current document version, excerpt and stable source ID |
 | Incident analysis | Timeout configuration, latency sample and runbook | Timeline, missing causal evidence and optional reviewed delivery |
 
-![Completed investigation and cited evidence](docs/images/execution.png)
-
 The LangGraph worker coordinates structured planning, policy checks, parallel document and API reads, report assembly and validation.
 
 PostgreSQL records the run, events, checkpoints and review decision. Redis supports login throttling and worker heartbeats. The browser reads the same authenticated API as a script.
 
 A deterministic planner provides the reproducible baseline. Ollama can replace the planner locally. OpenAI Responses, Anthropic and NVIDIA NIM have separate wire adapters and offline contract coverage.
+
+## System Observability
+
+AXI includes operational monitoring through OpenTelemetry, Prometheus and Grafana, providing visibility into workflow execution and system behavior.
+
+![AXI system observability and operational metrics in Grafana](docs/evidence/live/grafana.png)
+
+*Grafana monitoring dashboard captured during the native verification process.*
+
+The observability stack supports technical investigation of execution behavior, service health and operational metrics.
+
+See the [verification record](docs/verification.md) and [architecture documentation](ARCHITECTURE.md) for implementation details and validation boundaries.
 
 ## Real Model Execution & Validation
 
@@ -109,7 +121,7 @@ Inspect the recorded screenshots and engineering evidence:
 - [Infrastructure incident timeline](docs/evidence/live/0.5b/infrastructure.png)
 - [Release investigation report](docs/evidence/live/1.5b/release.png)
 - [Model comparison](docs/evidence/live/comparison.png)
-- [Grafana observability](docs/evidence/live/grafana.png)
+- [Additional investigation example](docs/images/execution.png)
 
 ### AI provider integration status
 
