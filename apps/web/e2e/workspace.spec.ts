@@ -33,6 +33,7 @@ test("operator follows a real investigation to its evidence", async ({
   await expect(
     page.getByText("10:02 UTC · DEMO-42 · snapshot status settled."),
   ).toBeVisible();
+  await expect(page.getByText("demo-v1", { exact: true })).toBeVisible();
   if (process.env.AXI_CAPTURE === "1")
     await page.screenshot({
       path: resolve("../../docs/images/execution.png"),

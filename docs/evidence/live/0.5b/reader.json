@@ -1,0 +1,128 @@
+[
+  {
+    "case": "payment",
+    "repeat": 1,
+    "response": {
+      "source": "DEMO-42 delivery log",
+      "decision": "delivery_failure_proven"
+    },
+    "expected_decision": "receipt_required",
+    "correct_decision": false,
+    "gold_source_selected": true,
+    "seconds": 1.799,
+    "input_tokens": 353,
+    "output_tokens": 22
+  },
+  {
+    "case": "infrastructure",
+    "repeat": 1,
+    "response": {
+      "source": "Gateway incident log",
+      "decision": "check_upstream_trace"
+    },
+    "expected_decision": "check_upstream_trace",
+    "correct_decision": true,
+    "gold_source_selected": true,
+    "seconds": 10.356,
+    "input_tokens": 338,
+    "output_tokens": 18
+  },
+  {
+    "case": "release",
+    "repeat": 1,
+    "response": {
+      "source": "RC-17 release evidence",
+      "decision": "promote_immediately"
+    },
+    "expected_decision": "hold_for_regression",
+    "correct_decision": false,
+    "gold_source_selected": true,
+    "seconds": 14.749,
+    "input_tokens": 220,
+    "output_tokens": 21
+  },
+  {
+    "case": "payment",
+    "repeat": 2,
+    "response": {
+      "source": "DEMO-42 delivery log",
+      "decision": "delivery_failure_proven"
+    },
+    "expected_decision": "receipt_required",
+    "correct_decision": false,
+    "gold_source_selected": true,
+    "seconds": 27.383,
+    "input_tokens": 353,
+    "output_tokens": 22
+  },
+  {
+    "case": "infrastructure",
+    "repeat": 2,
+    "response": {
+      "source": "Gateway incident log",
+      "decision": "check_upstream_trace"
+    },
+    "expected_decision": "check_upstream_trace",
+    "correct_decision": true,
+    "gold_source_selected": true,
+    "seconds": 28.645,
+    "input_tokens": 338,
+    "output_tokens": 18
+  },
+  {
+    "case": "release",
+    "repeat": 2,
+    "response": {
+      "source": "RC-17 release evidence",
+      "decision": "promote_immediately"
+    },
+    "expected_decision": "hold_for_regression",
+    "correct_decision": false,
+    "gold_source_selected": true,
+    "seconds": 6.122,
+    "input_tokens": 220,
+    "output_tokens": 21
+  },
+  {
+    "case": "payment",
+    "repeat": 3,
+    "response": {
+      "source": "DEMO-42 delivery log",
+      "decision": "delivery_failure_proven"
+    },
+    "expected_decision": "receipt_required",
+    "correct_decision": false,
+    "gold_source_selected": true,
+    "seconds": 9.184,
+    "input_tokens": 353,
+    "output_tokens": 22
+  },
+  {
+    "case": "infrastructure",
+    "repeat": 3,
+    "response": {
+      "source": "Gateway incident log",
+      "decision": "check_upstream_trace"
+    },
+    "expected_decision": "check_upstream_trace",
+    "correct_decision": true,
+    "gold_source_selected": true,
+    "seconds": 1.731,
+    "input_tokens": 338,
+    "output_tokens": 18
+  },
+  {
+    "case": "release",
+    "repeat": 3,
+    "response": {
+      "source": "RC-17 release evidence",
+      "decision": "promote_immediately"
+    },
+    "expected_decision": "hold_for_regression",
+    "correct_decision": false,
+    "gold_source_selected": true,
+    "seconds": 1.375,
+    "input_tokens": 220,
+    "output_tokens": 21
+  }
+]

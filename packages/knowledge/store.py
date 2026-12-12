@@ -28,6 +28,7 @@ SOURCES = {
 
 @lru_cache(maxsize=1)
 def encoder() -> tuple[Tokenizer, ort.InferenceSession]:
+    ort.disable_telemetry_events()
     tokenizer = Tokenizer.from_file(str(directory() / "tokenizer.json"))
     tokenizer.enable_truncation(max_length=512)
     tokenizer.enable_padding(pad_id=1, pad_token="<pad>")

@@ -97,6 +97,19 @@ async def main() -> None:
                 },
             )
             if proposal["record"] != "integration":
+                print(
+                    json.dumps(
+                        {
+                            "model": model,
+                            "plan": planned.plan.checks,
+                            "proposal": proposal,
+                            "error": "irrelevant_resource",
+                            "usage_by_call": usage,
+                            "elapsed_seconds": round(perf_counter() - start, 3),
+                        },
+                        indent=2,
+                    )
+                )
                 raise RuntimeError("Model chose an irrelevant resource")
             items = await remote_records(url, proposal["record"])
             answer = await structured(

@@ -30,7 +30,7 @@ type EventRow = {
     tool?: string;
     code?: string;
     milliseconds?: number;
-    result?: { checks?: string[] };
+    result?: { checks?: string[]; provider?: string; model?: string; usage?: { input_tokens: number; output_tokens: number } };
   };
 };
 type Audit = EventRow & {
@@ -211,6 +211,7 @@ export default function Home() {
     [notice, setNotice] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
   const root = "/v1/tenants/" + tid,
+    planner = events.find((e) => e.kind === "stage.completed" && e.details.agent === "planner")?.details.result,
     current = runs.find((r) => r.id === active),
     tenant = tenants.find((t) => t.id === tid);
   async function attempt(job: () => Promise<void>) {
@@ -687,6 +688,14 @@ export default function Home() {
                   <h2>{current?.objective || "Loading investigation"}</h2>
                   {current && status(current.status)}
                 </div>
+                {planner?.model && (
+                  <p>
+                    <b>Planner</b> · {planner.provider} / <code>{planner.model}</code>
+                    {planner.usage && (
+                      <> · {planner.usage.input_tokens} input / {planner.usage.output_tokens} output tokens</>
+                    )}
+                  </p>
+                )}
                 <small className="mono">{active}</small>
                 {current &&
                   !["COMPLETED", "CANCELLED", "FAILED"].includes(
@@ -713,10 +722,10 @@ export default function Home() {
                       <div>
                         <b>{e.details.agent || e.kind}</b>
                         <small>
-                          {e.details.tool || e.details.code || e.kind} ·{" "}
+                          {e.details.tool ? "MCP · " + e.details.tool + " · " + e.kind : e.details.code || e.kind} ·{" "}
                           {stamp(e.created_at)}
                         </small>
-                        {e.details.result?.checks && (
+                        {e.details.agent === "planner" && e.details.result?.checks && (
                           <ul>
                             {e.details.result.checks.map((v, i) => (
                               <li key={i}>{v}</li>
