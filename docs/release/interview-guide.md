@@ -1,23 +1,27 @@
-# Technical interview guide · English / Русский
+# Technical interview guide
 
-## The two-minute walkthrough
+## Two-minute walkthrough
 
-**EN.** AXI investigates technical discrepancies and records what the evidence supports. In its payment example, a pending callback at 10:00 and a settled snapshot at 10:02 can both be accurate. The worker fetches both observations, retrieves the versioned contract and cites each claim. Delivery can wait for a second person to review the exact result. I can demonstrate the workflow live, show the tests and discuss its limits. I used AI-assisted development and can explain the architecture, integration choices, failure cases and verification.
+AXI investigates technical discrepancies and shows the evidence behind each observation. In the synthetic payment case, a callback reports a pending payment at 10:00 UTC. An API snapshot shows it settled two minutes later. Both records can be accurate. To establish a delivery failure, we still need a receipt or receiver logs.
 
-**RU.** AXI помогает инженеру разобраться в расхождении и показать, откуда взялся вывод. В примере один платёж в 10:00 имел статус pending в callback, а в 10:02 API вернул settled. Оба наблюдения могут быть верными. Система собирает их, находит контракт и показывает, каких данных не хватает для вывода о сбое. При необходимости второй человек проверяет конкретный отчёт перед доставкой. При разработке использовались AI-инструменты. На интервью я могу показать сценарий, объяснить архитектурные решения и воспроизвести тесты.
+The worker retrieves both records and searches a versioned document collection. A local model proposes checks. The server decides which tools may run and verifies the excerpts in the report. If delivery requires approval, a second account must approve that exact report. I used AI-assisted development and can demonstrate the workflow, explain the architecture and reproduce the tests.
 
-| Question | English answer | Ответ на русском |
-|---|---|---|
-| What belongs to the backend? | FastAPI authenticates, authorizes and commits the request. A separate worker drives the graph. A slow model does not hold the original HTTP request open. | API проверяет пользователя и ставит задачу. Отдельный worker ведёт расследование, поэтому браузеру не нужно держать запрос открытым до ответа модели. |
-| Why PostgreSQL and Redis? | SQL transactions bind runs, jobs and events. PostgreSQL also stores graph checkpoints and scoped vectors. Redis handles short-lived throttling and worker heartbeats. | PostgreSQL хранит то, что должно пережить перезапуск. Redis быстро считает попытки входа и показывает, что worker ещё работает. |
-| How do you isolate tenants? | The API checks live membership and run ownership. Database policies add tenant and thread filters. The runtime role cannot bypass RLS. The runtime process itself is trusted. | Сервер проверяет членство и владельца запуска. База дополнительно ограничивает строки по tenant и checkpoint по потоку. Скомпрометированный сервер выходит за границы этой защиты. |
-| What happens on a double click? | A scoped idempotency key and payload hash protect one transaction. The second request gets the original run. Changing the body returns a conflict. | Одинаковый ключ и тело возвращают тот же запуск. Другие данные с тем же ключом дают 409. Параллельные запросы сериализуются в PostgreSQL. |
-| Why a graph? | Durability, parallel evidence collection and explicit approval are measurable benefits. A simpler baseline was faster and scored equally on this small dataset. | Граф нужен для параллельного сбора, восстановления и согласования. В нашем небольшом тесте простой вариант быстрее и даёт те же оценки качества. |
-| Can a model approve a report? | The host verifies role, owner, state, deadline and report hash. A distinct reviewer must approve the captured payload. | Решение принимает сервер по роли, владельцу, сроку и хешу отчёта. Модель не может выдать себе это право. |
-| How do providers differ? | Each adapter translates model settings into the vendor wire protocol and normalizes planning output and usage. Missing prices remain unknown. Local Ollama was exercised live. | Адаптер переводит общий запрос AXI в формат конкретного сервиса. Реально проверен локальный Ollama. Облачные адаптеры имеют контрактные тесты. |
-| What is RAG quality here? | Recall checks whether the expected passage was retrieved. Grounding checks exact support for a reported observation. They measure different failure modes. | Recall проверяет, найден ли нужный фрагмент. Проверка цитаты устанавливает, действительно ли эти слова есть в источнике. Даже точная цитата может быть нерелевантна. |
-| What would you test next? | Container startup on a clean machine, a real NIM deployment, ARM acceleration, higher load and a larger independently labeled corpus. | Чистый Docker-запуск, NIM на GPU, ускорение на Mac, нагрузку и более широкий корпус с независимой разметкой. |
+## Architecture questions
 
-**A concrete failure to discuss.** The graph and the baseline both missed the expected contract in their top three for “What information is missing before blaming delivery order?” The archived samples expose the rankings. A practical follow-up is to evaluate a hybrid lexical/vector retriever on a held-out set before changing top-k or publishing a quality claim.
+| Question | Answer |
+|---|---|
+| What belongs to the backend? | FastAPI authenticates the caller, checks access and commits the request. A separate worker runs the graph, so the original HTTP request can finish before the model responds. |
+| Why PostgreSQL and Redis? | PostgreSQL stores runs, jobs, events, graph checkpoints and tenant-scoped vectors. Redis handles short-lived login throttling and worker heartbeats. |
+| How do you isolate tenants? | The API checks current membership and run ownership. Database policies restrict rows by tenant and checkpoints by thread. The runtime role cannot bypass row-level security. The application server remains a trusted component. |
+| What happens on a double click? | A scoped idempotency key and a payload hash protect creation. PostgreSQL serializes concurrent requests. The same request returns the original run. Reusing the key with a different body returns HTTP 409. |
+| Why use a graph? | LangGraph supports parallel evidence collection, checkpoint recovery and approval pauses. A simpler baseline ran faster and achieved the same retrieval scores on the original small benchmark. |
+| Can a model approve a report? | No. The server checks the reviewer's role, run owner, state, deadline and report hash. A separate reviewer must approve the captured payload. |
+| How do providers differ? | Each adapter converts common model settings into a provider request and normalizes planning results and usage. Unknown prices remain unknown. We ran Ollama locally and tested the cloud adapters through offline transports. |
+| What does retrieval quality mean here? | Recall measures whether the expected passage was retrieved. Citation checks compare the observation with the actual source excerpt. A model can quote an accurate passage and still draw the wrong conclusion. |
+| What would you test next? | Run container checks on the proposed branch, exercise an authorized NIM deployment, verify Apple Silicon execution and test higher concurrency with a larger, independently labeled corpus. |
 
-**Пример для разбора.** Один вопрос о порядке доставки не вывел нужный контракт в первые три результата у обоих вариантов. Вот почему на собеседовании стоит показать исходную строку бенчмарка и отдельно обсудить нахождение источника, проверку цитаты и качество самого вывода.
+## Two failures worth discussing
+
+**Missing evidence.** In the original retrieval benchmark, both the graph and the baseline missed the expected contract in their first three results for “What information is missing before blaming delivery order?” Inspect the [archived rankings](../../benchmarks/measured-v1.json) and test a hybrid lexical and vector search on held-out examples before changing the retrieval depth.
+
+**Incorrect reasoning.** In the [local model evaluation](../evidence/live/README.md), both readers declared a delivery failure without a receipt. The workflow preserved the underlying excerpts and left causality open. Show the [payment report](../evidence/live/1.5b/payment.png) alongside the [independent reader answers](../evidence/live/1.5b/reader.json) to explain why these two checks matter.
